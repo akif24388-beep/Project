@@ -1,0 +1,122 @@
+
+.list-form-panel {
+    margin-bottom: 26px;
+    scroll-margin-top: 20px;
+}
+
+.list-form {
+    display: grid;
+    gap: 10px;
+    margin: 15px 0 18px;
+}
+
+.list-form label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.list-form input:not([type="hidden"]),
+.list-form textarea,
+.list-form select,
+.tools select {
+    width: 100%;
+    min-width: 0;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 10px;
+    font: inherit;
+}
+
+.tools select {
+    width: auto;
+}
+
+.list-form textarea {
+    resize: vertical;
+}
+
+.list-button,
+.list-secondary {
+    border-radius: 7px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font: 650 13px system-ui;
+}
+
+.list-button {
+    background: #e6b76e;
+    color: #141e21;
+    border: 1px solid #e6b76e;
+}
+
+.list-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    margin-top: 10px;
+}
+
+.list-danger {
+    color: #f3a69a;
+}
+
+.list-muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.list-cover {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(
+        145deg, #71836b, #30423b
+    );
+    color: #fff1d6;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.list-cover span {
+    font: 500 clamp(11px, 1.4vw, 19px)/1.12 Georgia, serif;
+}
+
+.list-cover:nth-child(even) {
+    background: linear-gradient(
+        145deg, #9a7364, #54353c
+    );
+}
+
+.list-cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.list-notice {
+    border: 1px solid var(--line);
+    background: #a5bca812;
+    color: #a5bca8;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.description,
+.book-row p {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+h1 {
+    overflow-wrap: anywhere;
+}
+
+[hidden] {
+    display: none !important;
+}

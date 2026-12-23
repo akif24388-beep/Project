@@ -1,0 +1,227 @@
+<section class="panel" id="reading-activity">
+
+    <h2>Reading activity</h2>
+
+    {% set stats = activity.stats %}
+
+    {% set personal = activity.personal %}
+
+
+
+    <div class="activity-rating">
+
+        {% if stats.rating_count %}
+
+            <strong>
+                {{ '%.1f'|format(stats.average_rating) }} / 5
+            </strong>
+
+        {% else %}
+
+            <strong>Not rated yet</strong>
+
+        {% endif %}
+
+        <span>
+
+            {{ stats.rating_count }}
+
+            {{ 'rating' if stats.rating_count == 1
+               else 'ratings' }}
+
+        </span>
+
+    </div>
+
+
+    <!-- Community statistics -->
+
+    <div class="activity-stats">
+
+        <div>
+
+            <strong>{{ stats.read_count }}</strong>
+
+            <span>Finished</span>
+
+        </div>
+
+        <div>
+
+            <strong>{{ stats.reading_count }}</strong>
+
+            <span>Reading</span>
+
+        </div>
+
+        <div>
+
+            <strong>{{ stats.want_count }}</strong>
+
+            <span>Want to read</span>
+
+        </div>
+
+        <div>
+
+            <strong>{{ stats.favourite_count }}</strong>
+
+            <span>Favourites</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Personal reading activity -->
+
+    {% if current_user %}
+
+        <form class="activity-form"
+
+              method="post"
+
+              action="{{ url_for(
+                  'routes.save_activity',
+                  slug=book.slug
+              ) }}">
+
+
+            <input type="hidden"
+
+                   name="_csrf_token"
+
+                   value="{{ csrf_token() }}">
+
+
+            <!-- Reading status -->
+
+            <label for="status">
+                My reading status
+            </label>
+
+            <select id="status" name="status">
+
+                <option value=""
+
+                    {% if not personal
+                       or not personal.status %}
+
+                        selected
+
+                    {% endif %}>
+
+                    Not set
+
+                </option>
+
+
+                {% for value, label in activity.statuses.items() %}
+
+                    <option value="{{ value }}"
+
+                        {% if personal
+                           and personal.status == value %}
+
+                            selected
+
+                        {% endif %}>
+
+                        {{ label }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <label for="rating">
+                My rating
+            </label>
+
+            <select id="rating" name="rating">
+
+                <option value=""
+
+                    {% if not personal
+                       or not personal.rating %}
+
+                        selected
+
+                    {% endif %}>
+
+                    No rating
+
+                </option>
+
+
+                {% for stars in range(1, 6) %}
+
+                    <option value="{{ stars }}"
+
+                        {% if personal
+                           and personal.rating == stars %}
+
+                            selected
+
+                        {% endif %}>
+
+                        {{ stars }} / 5
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+
+            <label class="activity-check">
+
+                <input type="checkbox"
+
+                       name="is_favourite"
+
+                       value="1"
+
+                       {% if personal
+                          and personal.is_favourite %}
+
+                           checked
+
+                       {% endif %}>
+
+                Add to favourites
+
+            </label>
+
+
+            <button type="submit">
+
+                Save activity
+
+            </button>
+
+        </form>
+
+
+    {% else %}
+
+
+        <p class="muted">
+
+            Sign in to track, rate and favourite
+            this book.
+
+        </p>
+
+        <a class="btn"
+           href="{{ url_for('routes.login') }}">
+
+            Sign in
+
+        </a>
+
+
+    {% endif %}
+
+</section>

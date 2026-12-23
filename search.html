@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Search results | Booksd</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/account.css') }}">
+
+    <style>
+
+        :root {
+            color-scheme: dark;
+            --bg: #141e21;
+            --panel: #1e2b2e;
+            --ink: #f7f0df;
+            --muted: #b9c6c1;
+            --gold: #e6b76e;
+            --green: #a5bca8;
+            --line: #ffffff21;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--bg);
+            font: 15px/1.6 system-ui, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--gold);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #10191b;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .navbar,
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar {
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 76px;
+            padding: 14px 0;
+        }
+
+        nav {
+            gap: 19px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        nav .active {
+            color: var(--gold);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 31px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+        }
+
+        .logo i {
+            width: 9px;
+            height: 25px;
+            border-radius: 2px;
+            background: var(--gold);
+        }
+
+        .logo i:nth-child(2) {
+            height: 30px;
+            background: var(--green);
+        }
+
+        .logo i:nth-child(3) {
+            background: #d77f64;
+            transform: rotate(-12deg);
+            margin-left: 3px;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            padding: 30px 0 50px;
+        }
+
+        h1 {
+            font: 500 clamp(32px, 5vw, 46px)/1.15 Georgia, serif;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0 0 22px;
+        }
+
+        /* SEARCH FORM */
+
+        .search-form {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 170px auto;
+            gap: 12px;
+            align-items: end;
+            padding: 20px;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+
+        label {
+            display: grid;
+            gap: 5px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            min-width: 0;
+            min-height: 44px;
+            padding: 10px 12px;
+            background: var(--bg);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        .btn {
+            cursor: pointer;
+            min-height: 44px;
+            padding: 9px 20px;
+            background: var(--gold);
+            color: var(--bg);
+            border: 0;
+            border-radius: 7px;
+            font: 600 14px system-ui, sans-serif;
+        }
+
+        /* SEARCH RESULTS */
+
+        .results-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 25px 0 10px;
+        }
+
+        h2 {
+            font: 500 25px/1.2 Georgia, serif;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .count,
+        .note {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .results {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 0 20px;
+        }
+
+        .result {
+            display: grid;
+            grid-template-columns: 65px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 18px;
+            padding: 17px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .result:last-child {
+            border-bottom: 0;
+        }
+
+        .cover {
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            width: 65px;
+            aspect-ratio: 2/3;
+            background: linear-gradient(
+                145deg,
+                #506c56,
+                #26352f
+            );
+            color: #fff2d1;
+            border-radius: 5px;
+            font: 24px Georgia, serif;
+        }
+
+        .cover.person {
+            aspect-ratio: 1;
+            border-radius: 50%;
+        }
+
+        .cover.collection {
+            aspect-ratio: 1;
+            border-radius: 8px;
+        }
+
+        .cover img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .type {
+            color: var(--green);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            font-weight: 650;
+        }
+
+        .result h3 {
+            margin: 2px 0 3px;
+            font: 500 23px/1.2 Georgia, serif;
+            overflow-wrap: anywhere;
+        }
+
+        .result p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .open {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .empty {
+            padding: 25px 0;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            padding: 22px 0;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 650px) {
+
+            .container {
+                width: calc(100% - 28px);
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+
+            .result {
+                grid-template-columns: 50px minmax(0, 1fr);
+                gap: 12px;
+            }
+
+            .cover {
+                width: 50px;
+            }
+
+            .open {
+                grid-column: 2;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="container navbar">
+
+        <a class="brand"
+           href="{{ url_for('routes.home') }}">
+
+            <span class="logo" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+            </span>
+
+            Booksd
+
+        </a>
+
+        <nav aria-label="Main navigation">
+
+            <a href="{{ url_for('routes.book') }}">
+                Books
+            </a>
+
+            <a href="{{ url_for('routes.list') }}">
+                Lists
+            </a>
+
+            <a href="{{ url_for('routes.members') }}">
+                Members
+            </a>
+
+            <a href="{{ url_for('routes.journal') }}">
+                Journal
+            </a>
+
+            <a href="{{ url_for('routes.borrowing') }}">
+                Borrowing
+            </a>
+
+            {% include "_account_nav.html" %}
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <h1>Search Booksd</h1>
+
+    <p class="subtitle">
+        Find books, authors, members, public reading lists and journal articles.
+    </p>
+
+
+    <!-- SEARCH FORM -->
+
+    <form class="search-form"
+          action="{{ url_for('routes.search') }}"
+          method="get"
+          role="search">
+
+        <label>
+
+            Search
+
+            <input type="search"
+                   name="q"
+                   value="{{ q }}"
+                   maxlength="100"
+                   placeholder="Enter a title, author or name..."
+                   required>
+
+        </label>
+
+        <label>
+
+            Category
+
+            <select name="type">
+
+                {% for value, label in categories.items() %}
+
+                    <option value="{{ value }}"
+                        {% if category == value %}
+                            selected
+                        {% endif %}>
+
+                        {{ label }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </label>
+
+        <button class="btn" type="submit">
+            Search
+        </button>
+
+    </form>
+
+
+    <!-- DISPLAY SEARCH RESULTS -->
+
+    {% if q %}
+
+        <div class="results-head">
+
+            <h2>Results for “{{ q }}”</h2>
+
+            <span class="count">
+                {{ results|length }} shown
+            </span>
+
+        </div>
+
+
+        <section class="results"
+                 aria-label="Search results">
+
+            {% for item in results %}
+
+                <article class="result">
+
+                    <a href="{{ item.href }}"
+                       tabindex="-1"
+                       aria-hidden="true"
+                       class="cover
+                       {% if item.kind in ('author', 'member') %}
+                           person
+                       {% elif item.kind in ('list', 'article') %}
+                           collection
+                       {% endif %}">
+
+                        {{ item.title[:2]|upper }}
+
+                        {% if item.image %}
+
+                            <img src="{{ item.image }}"
+                                 alt=""
+                                 loading="lazy"
+                                 onerror="this.hidden=true">
+
+                        {% endif %}
+
+                    </a>
+
+
+                    <div>
+
+                        <span class="type">
+
+                            {{ categories[item.kind] }}
+
+                        </span>
+
+                        <h3>
+
+                            <a href="{{ item.href }}">
+
+                                {{ item.title }}
+
+                            </a>
+
+                        </h3>
+
+                        <p>{{ item.description }}</p>
+
+                    </div>
+
+
+                    <a class="open"
+                       href="{{ item.href }}"
+                       aria-label="View {{ item.title }}">
+
+                        View →
+
+                    </a>
+
+                </article>
+
+            {% else %}
+
+                <p class="empty">
+
+                    No results found.
+                    Try a different search or category.
+
+                </p>
+
+            {% endfor %}
+
+        </section>
+
+        {% if results %}
+
+            <p class="note">
+                Showing up to 30 matches per category.
+            </p>
+
+        {% endif %}
+
+    {% else %}
+
+        <p class="empty">
+            Enter a title or name above to begin searching.
+        </p>
+
+    {% endif %}
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+        &copy; Booksd
+    </div>
+
+</footer>
+
+</body>
+</html>

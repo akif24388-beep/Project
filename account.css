@@ -1,0 +1,52 @@
+
+
+.account-name {
+    color: #e6b76e;
+    font-weight: 700;
+}
+
+.account-logout {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.account-logout button {
+    color: #b9c6c1;
+    border: 1px solid #ffffff30;
+    background: transparent;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font: inherit;
+    cursor: pointer;
+    min-height: 0;
+}
+
+.account-logout button:hover {
+    color: #e6b76e;
+}
+
+.account-signup {
+    color: #e6b76e;
+    font-weight: 700;
+}
+
+.account-error,
+.account-message {
+    font-size: 13px;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin: 12px 0;
+}
+
+.account-error {
+    color: #ffd1c6;
+    background: #77372d50;
+}
+
+.account-message {
+    color: #bfe2c2;
+    background: #37594355;
+}
+

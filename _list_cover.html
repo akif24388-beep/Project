@@ -1,0 +1,19 @@
+
+{% macro list_cover(book, style) %}
+
+<div class="{{ style }} list-cover">
+
+    <span>{{ book.title }}</span>
+
+    {% if book.cover_url %}
+
+        <img src="{{ book.cover_url }}"
+             alt="Cover of {{ book.title }}"
+             loading="lazy"
+             onerror="this.hidden=true">
+
+    {% endif %}
+
+</div>
+
+{% endmacro %}

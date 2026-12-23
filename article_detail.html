@@ -1,0 +1,135 @@
+{% extends "journal_base.html" %}
+
+
+{% block title %}
+
+    {{ article.title }} | Booksd
+
+{% endblock %}
+
+
+{% block content %}
+
+<main>
+
+    <section class="masthead">
+
+        <div class="container">
+
+            <a class="back"
+               href="{{ url_for('routes.journal') }}">
+
+                ← All articles
+
+            </a>
+
+
+            <div class="story-heading">
+
+                <span class="category">
+
+                    {{ article.category }}
+
+                </span>
+
+
+                <h1>
+
+                    {{ article.title }}
+
+                </h1>
+
+
+                <p>
+
+                    {{ article.summary }}
+
+                </p>
+
+
+                <span class="byline">
+
+                    By {{ article.author_name }}
+                    · {{ article.published_at[:10] }}
+
+                </span>
+
+            </div>
+
+
+            <div class="art story-art">
+
+                <span>{{ article.category }}</span>
+
+                {% if article.image_url %}
+
+                    <img src="{{ article.image_url }}"
+                         alt=""
+                         onerror="this.hidden=true">
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ARTICLE BODY -->
+
+    <section class="paper">
+
+        <div class="container">
+
+            <div class="story-body">{{ article.body }}</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RELATED ARTICLES -->
+
+    {% if related %}
+
+    <section class="container related">
+
+        <h2>More from the Journal</h2>
+
+
+        {% for item in related %}
+
+            <a href="{{ url_for('routes.article_detail', slug=item.slug) }}">
+
+                <span class="category">
+
+                    {{ item.category }}
+
+                </span>
+
+
+                <h3>
+
+                    {{ item.title }}
+
+                </h3>
+
+
+                <p>
+
+                    {{ item.summary }}
+
+                </p>
+
+            </a>
+
+        {% endfor %}
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+{% endblock %}

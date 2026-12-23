@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>
+        {% block title %}
+            Journal | Booksd
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/journal.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/account.css') }}">
+
+</head>
+
+
+<body>
+
+<header>
+
+    <div class="container navbar">
+
+        <a class="brand"
+           href="{{ url_for('routes.home') }}">
+
+            <span class="logo" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+            </span>
+
+            Booksd
+
+        </a>
+
+
+        <nav aria-label="Main navigation">
+
+            <a href="{{ url_for('routes.book') }}">
+                Books
+            </a>
+
+            <a href="{{ url_for('routes.list') }}">
+                Lists
+            </a>
+
+            <a href="{{ url_for('routes.members') }}">
+                Members
+            </a>
+
+            <a class="active"
+               href="{{ url_for('routes.journal') }}">
+                Journal
+            </a>
+
+            <a href="{{ url_for('routes.borrowing') }}">
+                Borrowing
+            </a>
+
+            {% include "_account_nav.html" %}
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+{% block content %}
+
+{% endblock %}
+
+
+<footer class="container">
+
+    <a href="{{ url_for('routes.journal') }}">
+        Booksd Journal
+    </a>
+
+    · &copy; Booksd
+
+</footer>
+
+</body>
+
+</html>

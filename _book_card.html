@@ -1,0 +1,45 @@
+
+{% macro book_card(book) %}
+
+<article class="catalogue-card">
+
+    <a href="{{ url_for('routes.book_detail', slug=book.slug) }}">
+
+        <div class="catalogue-cover">
+
+            <small>
+                {{ book.author_names or 'Unknown author' }}
+            </small>
+
+            <strong>{{ book.title }}</strong>
+
+            <small>{{ book.publication_year or '' }}</small>
+
+            {% if book.cover_url %}
+                <img src="{{ book.cover_url }}"
+                     alt="Cover of {{ book.title }}"
+                     loading="lazy"
+                     onerror="this.hidden=true">
+            {% endif %}
+
+        </div>
+
+        <h3>{{ book.title }}</h3>
+
+    </a>
+
+    <p>
+        {{ book.author_names or 'Unknown author' }}
+
+        {% if book.publication_year %}
+            · {{ book.publication_year }}
+        {% endif %}
+    </p>
+
+    {% if book.genre_names %}
+        <p>{{ book.genre_names }}</p>
+    {% endif %}
+
+</article>
+
+{% endmacro %}

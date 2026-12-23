@@ -1,0 +1,213 @@
+<section class="panel" id="reviews">
+
+
+    <h2>
+
+        Reviews ({{ activity.review_count }})
+
+    </h2>
+
+
+    {% if current_user %}
+
+        <form class="activity-form"
+
+              method="post"
+
+              action="{{ url_for(
+                  'routes.save_review',
+                  slug=book.slug
+              ) }}">
+
+
+            <input type="hidden"
+
+                   name="_csrf_token"
+
+                   value="{{ csrf_token() }}">
+
+
+            <label for="body">
+
+                {{ 'Edit your review'
+
+                   if activity.own_review
+
+                   else 'Write your review' }}
+
+            </label>
+
+
+            <textarea id="body"
+
+                      name="body"
+
+                      rows="5"
+
+                      maxlength="2000"
+
+                      required
+
+                      placeholder="What did you think of this book?">{{ activity.own_review.body if activity.own_review else '' }}</textarea>
+
+
+            <small class="muted">
+
+                Maximum 2,000 characters.
+
+            </small>
+
+
+            <button type="submit">
+
+                {{ 'Save changes'
+
+                   if activity.own_review
+
+                   else 'Publish review' }}
+
+            </button>
+
+
+        </form>
+
+        {% if activity.own_review %}
+
+
+            <form method="post"
+
+                  class="activity-delete"
+
+                  action="{{ url_for(
+                      'routes.delete_review',
+                      slug=book.slug
+                  ) }}"
+
+                  onsubmit="return confirm('Delete your review?');">
+
+
+                <input type="hidden"
+
+                       name="_csrf_token"
+
+                       value="{{ csrf_token() }}">
+
+
+                <button type="submit" class="secondary">
+
+                    Delete my review
+
+                </button>
+
+
+            </form>
+
+
+        {% endif %}
+
+
+    {% else %}
+
+
+        <p class="muted">
+
+            <a href="{{ url_for('routes.login') }}">
+
+                Sign in
+
+            </a>
+
+            to write a review.
+
+        </p>
+
+
+    {% endif %}
+
+
+    <!-- Community reviews -->
+
+    <div class="community-reviews">
+
+
+        {% for review in activity.reviews %}
+
+
+            <article class="review">
+
+
+                <h3>
+
+                    {{ review.name }}
+
+                    <span class="muted">
+
+                        <a href="{{ url_for('routes.member_profile', username=review.username) }}">@{{ review.username }}</a>
+
+                    </span>
+
+                </h3>
+
+
+                <div class="review-meta">
+
+
+                    {{ review.updated_at[:10] }}
+
+
+                    {% if review.rating %}
+
+
+                        ·
+
+                        <span class="activity-stars">
+
+                            {{ '★' * review.rating }}
+
+                            {{ '☆' * (5 - review.rating) }}
+
+                        </span>
+
+                        {{ review.rating }}/5
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+                <p>{{ review.body }}</p>
+
+
+            </article>
+
+
+        {% else %}
+
+
+            <p class="empty">
+
+                No reviews yet.
+
+            </p>
+
+
+        {% endfor %}
+
+
+        {% if activity.review_count > 20 %}
+
+            <p class="muted">
+
+                Showing the 20 most recent reviews.
+
+            </p>
+
+        {% endif %}
+
+
+    </div>
+
+
+</section>

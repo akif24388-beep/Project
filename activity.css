@@ -1,0 +1,115 @@
+.activity-form {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.activity-form label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.activity-form select,
+.activity-form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+}
+
+.activity-form textarea {
+    resize: vertical;
+}
+
+.activity-form select:focus-visible,
+.activity-form textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+
+.activity-check {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.activity-check input {
+    accent-color: var(--gold);
+}
+
+
+/* Average rating */
+
+.activity-rating {
+    display: grid;
+    gap: 3px;
+    padding: 8px 0 14px;
+}
+
+.activity-rating strong {
+    font: 500 26px Georgia, serif;
+    color: var(--gold);
+}
+
+.activity-rating span,
+.activity-stats span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+.activity-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px 0;
+    border-block: 1px solid var(--line);
+}
+
+.activity-stats > div {
+    display: flex;
+    flex-direction: column;
+    padding: 5px 0;
+}
+
+.activity-stats strong {
+    color: var(--green);
+    font-size: 20px;
+}
+
+
+.activity-delete {
+    margin-top: 10px;
+}
+
+.community-reviews {
+    border-top: 1px solid var(--line);
+    margin-top: 22px;
+    padding-top: 12px;
+}
+
+.community-reviews .review p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.activity-stars {
+    color: var(--gold);
+}
+
+
+.activity-notice {
+    color: var(--green);
+    background: #a5bca812;
+    border: 1px solid #a5bca854;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 16px;
+}

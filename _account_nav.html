@@ -1,0 +1,68 @@
+{% if request.endpoint not in ('routes.home', 'routes.settings') %}
+
+    <a href="{{ url_for('routes.search') }}"
+       {% if request.endpoint == 'routes.search' %}
+           class="active"
+           aria-current="page"
+       {% endif %}>
+
+        Search
+
+    </a>
+
+{% endif %}
+
+
+{% if current_user %}
+
+    {% if current_user.role == 'admin' %}
+
+        <a href="{{ url_for('routes.admin_panel') }}">
+            Admin
+        </a>
+
+    {% endif %}
+
+
+    <a class="account-name"
+       href="{{ url_for('routes.profile') }}">
+
+        @{{ current_user.username }}
+
+    </a>
+
+
+    <a href="{{ url_for('routes.settings') }}">
+        Settings
+    </a>
+
+
+    <form class="account-logout"
+          action="{{ url_for('routes.logout') }}"
+          method="post">
+
+        <input type="hidden"
+               name="_csrf_token"
+               value="{{ csrf_token() }}">
+
+        <button type="submit">
+            Sign out
+        </button>
+
+    </form>
+
+
+{% else %}
+
+    <a href="{{ url_for('routes.login') }}">
+        Sign in
+    </a>
+
+    <a class="account-signup"
+       href="{{ url_for('routes.register') }}">
+
+        Create account
+
+    </a>
+
+{% endif %}

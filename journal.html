@@ -1,0 +1,223 @@
+{% extends "journal_base.html" %}
+
+
+{% block content %}
+
+<main>
+
+    <!-- FEATURED ARTICLE -->
+
+    <section class="masthead">
+
+        <div class="container">
+
+            <h1>The Journal</h1>
+
+            {% if featured %}
+
+            <article class="featured">
+
+                <a class="art"
+                   href="{{ url_for('routes.article_detail', slug=featured.slug) }}">
+
+                    <span>{{ featured.category }}</span>
+
+                    {% if featured.image_url %}
+
+                        <img src="{{ featured.image_url }}"
+                             alt=""
+                             onerror="this.hidden=true">
+
+                    {% endif %}
+
+                </a>
+
+
+                <div>
+
+                    <span class="category">
+                        {{ featured.category }} · Featured
+                    </span>
+
+                    <h2>
+
+                        <a href="{{ url_for('routes.article_detail', slug=featured.slug) }}">
+
+                            {{ featured.title }}
+
+                        </a>
+
+                    </h2>
+
+                    <p>{{ featured.summary }}</p>
+
+                    <p class="byline">
+
+                        By {{ featured.author_name }}
+                        · {{ featured.published_at[:10] }}
+
+                    </p>
+
+                    <a class="btn"
+                       href="{{ url_for('routes.article_detail', slug=featured.slug) }}">
+
+                        Read article
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ARTICLE DIRECTORY -->
+
+    <section class="paper">
+
+        <div class="container">
+
+            <h2>
+                {{ 'Search results' if q or category else 'Latest stories' }}
+            </h2>
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <form class="filters"
+                  method="get"
+                  action="{{ url_for('routes.journal') }}">
+
+                <input type="search"
+                       name="q"
+                       value="{{ q }}"
+                       maxlength="100"
+                       placeholder="Find an article..."
+                       aria-label="Search articles">
+
+                <select name="category"
+                        aria-label="Journal category">
+
+                    <option value="">
+                        All sections
+                    </option>
+
+                    {% for value in categories %}
+
+                        <option value="{{ value }}"
+                            {% if category == value %}
+                                selected
+                            {% endif %}>
+
+                            {{ value }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <button class="btn" type="submit">
+                    Search
+                </button>
+
+                <a class="btn"
+                   href="{{ url_for('routes.journal') }}">
+
+                    Reset
+
+                </a>
+
+            </form>
+
+
+            <!-- DISPLAY ARTICLES -->
+
+            <div class="article-grid">
+
+                {% for item in articles %}
+
+                <article class="article-card">
+
+                    <a class="art"
+                       href="{{ url_for('routes.article_detail', slug=item.slug) }}">
+
+                        <span>{{ item.category }}</span>
+
+                        {% if item.image_url %}
+
+                            <img src="{{ item.image_url }}"
+                                 alt=""
+                                 loading="lazy"
+                                 onerror="this.hidden=true">
+
+                        {% endif %}
+
+                    </a>
+
+
+                    <p class="category">
+
+                        {{ item.category }}
+                        · {{ item.published_at[:10] }}
+
+                    </p>
+
+
+                    <h3>
+
+                        <a href="{{ url_for('routes.article_detail', slug=item.slug) }}">
+
+                            {{ item.title }}
+
+                        </a>
+
+                    </h3>
+
+
+                    <p>{{ item.summary }}</p>
+
+
+                    <p class="byline">
+
+                        By {{ item.author_name }}
+
+                    </p>
+
+
+                    <a href="{{ url_for('routes.article_detail', slug=item.slug) }}">
+
+                        Read article →
+
+                    </a>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+
+            {% if not articles %}
+
+                <p class="empty">
+
+                    {{ 'No other articles yet.' if featured else 'No articles found.' }}
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

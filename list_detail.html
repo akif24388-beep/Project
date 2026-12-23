@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ item.title }} | Booksd</title>
+
+<style>
+
+:root {
+    color-scheme: dark;
+    --bg: #141e21;
+    --panel: #1e2b2e;
+    --ink: #f7f0df;
+    --muted: #b9c6c1;
+    --gold: #e6b76e;
+    --green: #a5bca8;
+    --line: #ffffff21;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.6 system-ui, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover { color: var(--gold); }
+
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.container {
+    width: min(1120px, calc(100% - 40px));
+    margin: auto;
+}
+
+/* ================= HEADER ================= */
+
+header {
+    background: #10191b;
+    border-bottom: 1px solid var(--line);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    min-height: 76px;
+    padding: 14px 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.logo {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.logo i {
+    width: 9px;
+    height: 25px;
+    border-radius: 2px;
+    background: var(--gold);
+}
+
+.logo i:nth-child(2) {
+    height: 30px;
+    background: var(--green);
+}
+
+.logo i:nth-child(3) {
+    background: #d77f64;
+    transform: rotate(-12deg);
+    margin-left: 3px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--muted);
+}
+
+.main-nav .active {
+    color: var(--gold);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--bg);
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+.btn:hover {
+    color: var(--bg);
+    background: #f0cc94;
+}
+
+main { padding: 26px 0 55px; }
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 0 17px;
+}
+
+/* ================= LIST INTRODUCTION ================= */
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: center;
+    gap: 30px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 34px;
+    background: linear-gradient(
+        115deg,
+        #34483d,
+        var(--panel) 72%
+    );
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+h1 {
+    font: 500 clamp(36px, 5vw, 55px)/1.08 Georgia, serif;
+    margin: 10px 0 15px;
+}
+
+.description {
+    max-width: 590px;
+    margin: 15px 0;
+}
+
+.curator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #607b62;
+    color: #fff2d1;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.curator strong { color: var(--ink); }
+
+.hero-note {
+    text-align: center;
+    color: var(--muted);
+    margin: 12px 0 0;
+    font-size: 12px;
+}
+
+.stats {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stats strong { color: var(--gold); }
+
+/* ================= BOOK COVERS ================= */
+
+.cover {
+    --light: #78876a;
+    --dark: #30423b;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+    aspect-ratio: 2/3;
+    padding: 12px 8px;
+    text-align: center;
+    background: linear-gradient(
+        145deg,
+        var(--light),
+        var(--dark)
+    );
+    color: #fff1d6;
+    border: 1px solid #ffffff35;
+    border-radius: 4px 8px 8px 4px;
+    box-shadow: inset 5px 0 7px #0003, 0 7px 14px #0004;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.cover small {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.cover b {
+    font: 500 17px/1.13 Georgia, serif;
+    overflow-wrap: anywhere;
+}
+
+.symbol { font: 28px/1 Georgia, serif; }
+
+.pride {
+    --light: #9a7364;
+    --dark: #54353c;
+}
+
+.frankenstein {
+    --light: #667196;
+    --dark: #22273e;
+}
+
+.monte {
+    --light: #407d84;
+    --dark: #122e3a;
+}
+
+.orwell {
+    --light: #ad443f;
+    --dark: #231e24;
+}
+
+.prince {
+    --light: #677ba9;
+    --dark: #253354;
+}
+
+.preview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 6px;
+}
+
+.preview .cover { padding: 10px 5px; }
+.preview .cover b { font-size: 13px; }
+.preview .cover small { font-size: 8px; }
+
+.preview .cover:nth-child(2) {
+    transform: translateY(-10px);
+}
+
+/* ================= BOOK LIST ================= */
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 20px;
+    align-items: start;
+    margin-top: 24px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+}
+
+h2 {
+    font: 500 26px/1.2 Georgia, serif;
+    margin: 0 0 15px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.field {
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.field:first-child {
+    flex: 1 1 180px;
+}
+
+input, select {
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font: inherit;
+    min-height: 39px;
+    padding: 8px 10px;
+    width: 100%;
+}
+
+.result-count {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+.book-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.book-row {
+    display: grid;
+    grid-template-columns: 28px 90px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid var(--line);
+    padding: 17px 0;
+}
+
+.book-row .position {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.book-row h3 {
+    font: 500 21px/1.25 Georgia, serif;
+    margin: 0 0 3px;
+}
+
+.book-row p {
+    font-size: 13px;
+    margin: 7px 0 0;
+}
+
+.book-row .author {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.book-row .cover b { font-size: 12px; }
+.book-row .cover small { font-size: 8px; }
+.book-row .symbol { font-size: 22px; }
+
+.book-row[hidden] { display: none; }
+
+.empty {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ================= LIST DETAILS ================= */
+
+.facts { margin: 0; }
+
+.facts div {
+    border-top: 1px solid var(--line);
+    padding: 11px 0;
+}
+
+.facts dt {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.facts dd {
+    margin: 3px 0 0;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 18px;
+}
+
+.tag {
+    color: var(--green);
+    border: 1px solid #a5bca82b;
+    background: #a5bca813;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.back-link {
+    color: var(--gold);
+    font-weight: 650;
+    font-size: 13px;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    padding: 23px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 880px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .container {
+        width: calc(100% - 28px);
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 25px;
+    }
+
+    .preview {
+        max-width: 260px;
+        margin: auto;
+    }
+
+    .main-nav {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .panel { padding: 15px; }
+
+    .book-row {
+        grid-template-columns: 18px 70px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .book-row h3 { font-size: 18px; }
+    .book-row .cover { padding: 7px 3px; }
+}
+
+</style>
+<link rel="stylesheet" href="/static/css/account.css">
+<!-- lists-phase7 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/reading_lists.css') }}">
+</head>
+
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="container navbar">
+
+        <a href="booksd.html" class="brand">
+
+            <span class="logo" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+            </span>
+
+            Booksd
+
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+
+            <a href="books.html">Books</a>
+            <a href="lists.html" class="active">Lists</a>
+            <a href="members.html">Members</a>
+            <a href="journal.html">Journal</a>
+            <a href="borrowing.html">Borrowing</a>
+            <a href="profile.html">Profile</a>
+            <a href="login.html">Sign in</a>
+            <a class="btn" href="register.html">Create account</a>
+
+            {% include "_account_nav.html" %}
+</nav>
+
+    </div>
+
+</header>
+
+
+{% from "_list_cover.html" import list_cover %}
+
+<main class="container">
+
+    {% for message in get_flashed_messages() %}
+
+        <p class="list-notice" role="status">
+            {{ message }}
+        </p>
+
+    {% endfor %}
+
+
+    <p class="breadcrumb">
+
+        <a href="{{ url_for('routes.list') }}">
+            Lists
+        </a>
+
+        / {{ item.title }}
+
+    </p>
+
+
+    <!-- Reading list introduction -->
+
+    <section class="hero">
+
+        <div>
+
+            <span class="eyebrow">
+
+                {{ 'Public' if item.is_public
+                   else 'Private' }} reading list
+
+            </span>
+
+            <h1>{{ item.title }}</h1>
+
+
+            <div class="curator">
+
+                <span class="avatar">
+
+                    {{ item.owner_name[0]|upper }}
+
+                </span>
+
+                <span>
+
+                    Curated by
+
+                    <a href="{{ url_for(
+                        'routes.member_profile',
+                        username=item.owner_username
+                    ) }}">
+
+                        {{ item.owner_name }}
+
+                    </a>
+
+                </span>
+
+            </div>
+
+
+            <p class="description">
+
+                {{ item.description or 'No description yet.' }}
+
+            </p>
+
+
+            <div class="stats">
+
+                <span>
+
+                    <strong>{{ item.book_count }}</strong>
+                    books
+
+                </span>
+
+                {% if item.is_public %}
+
+                    <span>
+
+                        <strong>{{ item.like_count }}</strong>
+                        likes
+
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="stats">
+
+                {% if current_user and item.is_public %}
+
+                    <form method="post"
+                          action="{{ url_for(
+                              'routes.like_list',
+                              list_id=item.id
+                          ) }}">
+
+                        <input type="hidden"
+                               name="_csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <input type="hidden"
+                               name="liked"
+                               value="{{ 0 if liked else 1 }}">
+
+                        <button class="list-button"
+                                type="submit">
+
+                            {{ 'Unlike' if liked
+                               else '♥ Like list' }}
+
+                        </button>
+
+                    </form>
+
+                {% elif not current_user %}
+
+                    <a class="btn"
+                       href="{{ url_for('routes.login') }}">
+
+                        Sign in to like
+
+                    </a>
+
+                {% endif %}
+
+
+                {% if own_list %}
+
+                    <a class="back-link"
+                       href="#manage-list">
+
+                        Manage list
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- List cover preview -->
+
+        <div class="preview">
+
+            {% for book in books[:3] %}
+
+                {{ list_cover(book, 'cover') }}
+
+            {% else %}
+
+                <p class="muted">
+                    No books yet.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <div class="layout">
+
+
+        <!-- Books in the list -->
+
+        <section class="panel" id="list-books">
+
+            <h2>
+
+                Books in this list ({{ item.book_count }})
+
+            </h2>
+
+
+            <!-- Owner-only add book form -->
+
+            {% if own_list %}
+
+                {% if available %}
+
+                    <form class="list-form"
+                          method="post"
+                          action="{{ url_for('routes.add_list_book') }}">
+
+                        <input type="hidden"
+                               name="_csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <input type="hidden"
+                               name="list_id"
+                               value="{{ item.id }}">
+
+                        <label for="book_id">
+                            Add a book
+                        </label>
+
+                        <select id="book_id"
+                                name="book_id"
+                                required>
+
+                            <option value="">
+                                Choose a book
+                            </option>
+
+                            {% for book in available %}
+
+                                <option value="{{ book.id }}">
+
+                                    {{ book.title }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <button class="list-button"
+                                type="submit">
+
+                            Add book
+
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p class="muted">
+                        No more catalogue books to add.
+                    </p>
+
+                {% endif %}
+
+            {% endif %}
+
+
+            <!-- List entries -->
+
+            <ol class="book-list">
+
+                {% for book in books %}
+
+                    <li class="book-row">
+
+                        <span class="position">
+                            {{ loop.index }}
+                        </span>
+
+                        <a href="{{ url_for(
+                            'routes.book_detail',
+                            slug=book.slug
+                        ) }}">
+
+                            {{ list_cover(book, 'cover') }}
+
+                        </a>
+
+
+                        <div>
+
+                            <h3>
+
+                                <a href="{{ url_for(
+                                    'routes.book_detail',
+                                    slug=book.slug
+                                ) }}">
+
+                                    {{ book.title }}
+
+                                </a>
+
+                            </h3>
+
+                            <span class="author">
+
+                                {{ book.author_names
+                                   or 'Unknown author' }}
+
+                                · {{ book.publication_year
+                                     or 'Unknown year' }}
+
+                            </span>
+
+                            <p>{{ book.description or '' }}</p>
+
+
+                            {% if own_list %}
+
+                                <form method="post"
+
+                                      action="{{ url_for(
+                                          'routes.remove_list_book',
+                                          list_id=item.id,
+                                          book_id=book.id
+                                      ) }}">
+
+                                    <input type="hidden"
+                                           name="_csrf_token"
+                                           value="{{ csrf_token() }}">
+
+                                    <button class="list-secondary"
+                                            type="submit">
+
+                                        Remove book
+
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    </li>
+
+                {% else %}
+
+                    <li class="empty">
+                        This list is empty.
+                    </li>
+
+                {% endfor %}
+
+            </ol>
+
+        </section>
+
+
+        <!-- List management sidebar -->
+
+        <aside class="panel" id="manage-list">
+
+            {% if own_list %}
+
+                <h2>Edit list</h2>
+
+                <form class="list-form"
+                      method="post"
+                      action="{{ url_for(
+                          'routes.edit_list',
+                          list_id=item.id
+                      ) }}">
+
+                    <input type="hidden"
+                           name="_csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <label for="edit_title">
+                        Title
+                    </label>
+
+                    <input id="edit_title"
+                           name="title"
+                           value="{{ item.title }}"
+                           maxlength="80"
+                           required>
+
+                    <label for="edit_description">
+                        Description
+                    </label>
+
+                    <textarea id="edit_description"
+                              name="description"
+                              maxlength="300"
+                              rows="4">{{ item.description }}</textarea>
+
+
+                    <label for="edit_visibility">
+                        Visibility
+                    </label>
+
+                    <select id="edit_visibility"
+                            name="is_public">
+
+                        <option value="1"
+                            {% if item.is_public %}selected{% endif %}>
+
+                            Public
+
+                        </option>
+
+                        <option value="0"
+                            {% if not item.is_public %}selected{% endif %}>
+
+                            Private
+
+                        </option>
+
+                    </select>
+
+                    <small class="muted">
+
+                        Making a list private removes
+                        its previous likes.
+
+                    </small>
+
+                    <button class="list-button"
+                            type="submit">
+
+                        Save changes
+
+                    </button>
+
+                </form>
+
+
+                <!-- Delete list -->
+
+                <form method="post"
+
+                      action="{{ url_for(
+                          'routes.delete_list',
+                          list_id=item.id
+                      ) }}"
+
+                      onsubmit="return confirm('Delete this list and all its entries?');">
+
+                    <input type="hidden"
+                           name="_csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button class="list-secondary list-danger"
+                            type="submit">
+
+                        Delete list
+
+                    </button>
+
+                </form>
+
+
+            {% else %}
+
+
+                <h2>About this list</h2>
+
+                <dl class="facts">
+
+                    <div>
+
+                        <dt>Created</dt>
+
+                        <dd>{{ item.created_at[:10] }}</dd>
+
+                    </div>
+
+                    <div>
+
+                        <dt>Updated</dt>
+
+                        <dd>{{ item.updated_at[:10] }}</dd>
+
+                    </div>
+
+                    <div>
+
+                        <dt>Books</dt>
+
+                        <dd>{{ item.book_count }}</dd>
+
+                    </div>
+
+                </dl>
+
+
+            {% endif %}
+
+
+            <p>
+
+                <a class="back-link"
+                   href="{{ url_for('routes.list') }}">
+
+                    Browse all lists
+
+                </a>
+
+            </p>
+
+        </aside>
+
+    </div>
+
+</main>
+
+</body>
+</html>

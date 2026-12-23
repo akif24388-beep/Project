@@ -1,0 +1,813 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Sign in | Booksd</title>
+
+
+<link rel="stylesheet" href="/static/css/account.css">
+</head>
+<style>
+:root {
+  --bg: #141e21;
+  --panel: #1e2b2e;
+  --ink: #f7f0df;
+  --muted: #b9c6c1;
+  --accent: #e6b76e;
+  --line: #ffffff24;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin: auto;
+}
+
+/* ==============================
+   NAVIGATION
+============================== */
+
+header {
+  background: #10191b;
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  white-space: nowrap;
+}
+
+.logo {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.logo i {
+  width: 10px;
+  height: 27px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.logo i:nth-child(2) {
+  height: 32px;
+  background: #a5bca8;
+}
+
+.logo i:nth-child(3) {
+  background: #d77f64;
+  margin-left: 3px;
+  transform: rotate(-12deg);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--accent);
+}
+
+/* ==============================
+   AUTHENTICATION LAYOUT
+============================== */
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  padding: 64px 0;
+  max-width: 1020px;
+}
+
+.intro {
+  padding: 24px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-size: 11px;
+  font-weight: 750;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 14px 0 12px;
+  font: 500 clamp(35px, 4vw, 52px)/1.07 Georgia, serif;
+  letter-spacing: -.025em;
+}
+
+.intro p {
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 30px;
+  max-width: 430px;
+}
+
+/* ==============================
+   BOOK ILLUSTRATION
+============================== */
+
+.book-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 30px 20px;
+
+  border: 1px solid var(--line);
+  border-radius: 14px;
+
+  background: radial-gradient(
+    ellipse at 60% 20%,
+    #53634b,
+    #253634 56%,
+    #182527
+  );
+}
+
+.book {
+  display: grid;
+  place-items: center;
+  text-align: center;
+
+  aspect-ratio: 2 / 3;
+  width: 28%;
+  padding: 7px;
+
+  color: #fff0d3;
+  border: 1px solid #ffffff42;
+  border-radius: 3px 8px 8px 3px;
+
+  box-shadow:
+    inset 5px 0 9px #0004,
+    5px 7px 15px #0006;
+
+  font: 500 clamp(15px, 2vw, 23px)/1.15 Georgia, serif;
+}
+
+.book:nth-child(1) {
+  transform: rotate(-8deg);
+  background: #8e5340;
+}
+
+.book:nth-child(2) {
+  transform: translateY(-8px);
+  background: #456a66;
+}
+
+.book:nth-child(3) {
+  transform: rotate(8deg);
+  background: #545e80;
+}
+
+.book b {
+  font-size: 32px;
+  font-weight: 400;
+}
+
+/* ==============================
+   FORM CARD
+============================== */
+
+.form-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+
+  padding: clamp(22px, 4vw, 36px);
+
+  box-shadow: 0 18px 50px #0003;
+  min-width: 0;
+}
+
+.form-card h2,
+dialog h2 {
+  font: 500 32px Georgia, serif;
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 25px;
+}
+
+/* ==============================
+   FORM FIELDS
+============================== */
+
+.field {
+  margin-bottom: 17px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 7px;
+}
+
+.field input {
+  width: 100%;
+  min-width: 0;
+
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+
+  padding: 12px;
+}
+
+.field input:focus {
+  border-color: var(--accent);
+}
+
+.field input::placeholder {
+  color: #91a19c;
+}
+
+/* ==============================
+   PASSWORD VISIBILITY
+============================== */
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 76px;
+}
+
+.toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* ==============================
+   REMEMBER ME / FORGOT PASSWORD
+============================== */
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 12px;
+  flex-wrap: wrap;
+
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+.link-button {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  padding: 0;
+  font: inherit;
+}
+
+.link-button:hover,
+.switch a:hover {
+  text-decoration: underline;
+}
+
+/* ==============================
+   SUBMIT BUTTON
+============================== */
+
+.primary {
+  width: 100%;
+
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+
+  background: var(--accent);
+  color: #231c13;
+
+  padding: 13px 16px;
+  font-weight: 750;
+}
+
+.primary:hover {
+  background: #f4ce92;
+}
+
+/* ==============================
+   FORM MESSAGES
+============================== */
+
+.switch {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 20px 0 0;
+}
+
+.switch a {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.hint,
+.status {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 7px 0 0;
+}
+
+.status {
+  color: var(--accent);
+}
+
+.status:empty {
+  display: none;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 22px;
+  border-top: 1px solid var(--line);
+}
+
+/* ==============================
+   FORGOT PASSWORD POPUP
+============================== */
+
+dialog {
+  background: var(--panel);
+  color: var(--ink);
+
+  width: min(440px, calc(100% - 32px));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px;
+}
+
+dialog::backdrop {
+  background: #061011cc;
+}
+
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px;
+}
+
+.close {
+  color: var(--muted);
+  border: 0;
+  background: none;
+  font-size: 25px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 850px) {
+
+  .navbar {
+    flex-wrap: wrap;
+    min-height: 70px;
+    padding: 13px 0;
+    gap: 14px;
+  }
+
+  nav {
+    width: 100%;
+    margin: 0;
+    gap: 14px;
+  }
+
+  .auth-layout {
+    grid-template-columns: 1fr;
+    max-width: 570px;
+    gap: 20px;
+    padding: 30px 0;
+  }
+
+  .intro {
+    padding: 0;
+    text-align: center;
+  }
+
+  .intro p {
+    margin: 0 auto;
+  }
+
+  .book-art {
+    display: none;
+  }
+
+}
+
+@media (max-width: 450px) {
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  * {
+    scroll-behavior: auto !important;
+  }
+
+}
+</style>
+<body>
+
+<!-- ==============================
+     NAVIGATION
+============================== -->
+
+<header>
+
+  <div class="container navbar">
+
+    <a href="index.html" class="brand">
+
+      <span class="logo" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+      </span>
+
+      Booksd
+
+    </a>
+
+    <nav aria-label="Main navigation">
+
+      <a href="index.html">Home</a>
+      <a href="books.html">Books</a>
+      <a href="lists.html">Lists</a>
+      <a href="members.html">Members</a>
+      <a href="journal.html">Journal</a>
+
+      <a href="login.html"
+        class="active"
+        aria-current="page">
+
+        Sign in
+
+      </a>
+
+      <a href="register.html">
+        Create account
+      </a>
+
+        {% include "_account_nav.html" %}
+</nav>
+
+  </div>
+
+</header>
+
+<main class="container auth-layout">
+
+  <!-- ==============================
+       LEFT SECTION
+  ============================== -->
+
+  <section class="intro">
+
+    <span class="eyebrow">
+      Your reading journey
+    </span>
+
+    <h1>
+      Welcome back,<br>
+      reader.
+    </h1>
+
+    <p>
+      Return to your library, revisit your favourite stories
+      and discover what your friends are reading.
+    </p>
+
+    <div class="book-art" aria-hidden="true">
+
+      <div class="book">
+        <b>✦</b>
+        Discover
+      </div>
+
+      <div class="book">
+        <b>❦</b>
+        Read
+      </div>
+
+      <div class="book">
+        <b>☉</b>
+        Share
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==============================
+       SIGN IN FORM
+  ============================== -->
+
+  <section class="form-card" aria-labelledby="form-title">
+
+    <h2 id="form-title">
+      Sign in
+    </h2>
+
+    <p class="subtitle">
+      Continue your story with Booksd.
+    </p>
+
+    {% for message in get_flashed_messages() %}<p class="account-message" role="status">{{ message }}</p>{% endfor %}
+<form id="login-form" action="{{ url_for('routes.login') }}" method="post">
+<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+
+      <!-- Email -->
+
+      <div class="field">
+
+        <label for="email">
+          Email address
+        </label>
+
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        >
+
+      </div>
+
+      <!-- Password -->
+
+      <div class="field">
+
+        <label for="password">
+          Password
+        </label>
+
+        <div class="password-field">
+
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Your password"
+            required
+          >
+
+          <button
+            class="toggle"
+            type="button"
+            data-toggle="password"
+            aria-controls="password"
+            aria-label="Show password"
+            aria-pressed="false"
+          >
+
+            Show
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Remember me and reset password -->
+
+      <div class="options">
+
+        <label class="remember">
+
+          <input
+            type="checkbox"
+            name="remember"
+            value="1"
+          >
+
+          Remember me
+
+        </label>
+
+        <button
+          type="button"
+          class="link-button"
+          id="forgot"
+        >
+
+          Forgot password?
+
+        </button>
+
+      </div>
+
+      <!-- Submit button -->
+
+      <button class="primary" type="submit">
+
+        Sign in →
+
+      </button>
+
+      <p
+        class="status"
+        id="login-status"
+        role="status"
+      ></p>
+
+    </form>
+
+    <p class="switch">
+
+      New to Booksd?
+
+      <a href="register.html">
+        Create an account
+      </a>
+
+    </p>
+
+  </section>
+
+</main>
+
+<!-- ==============================
+     FOOTER
+============================== -->
+
+<footer>
+
+  Booksd · Your reading life, all in one place.
+
+</footer>
+
+<!-- ==============================
+     RESET PASSWORD POPUP
+============================== -->
+
+
+
+<!-- ==============================
+     JAVASCRIPT
+============================== -->
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+
+/* Show and hide password */
+
+document.querySelectorAll("[data-toggle]").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const input = $(button.dataset.toggle);
+
+    const visible = input.type === "password";
+
+
+    input.type = visible ? "text" : "password";
+
+
+    button.textContent = visible ? "Hide" : "Show";
+
+
+    button.setAttribute(
+
+      "aria-label",
+
+      visible ? "Hide password" : "Show password"
+
+    );
+
+
+    button.setAttribute(
+
+      "aria-pressed",
+
+      String(visible)
+
+    );
+
+  });
+
+});
+
+
+/* Sign in form */
+
+
+
+/* Open reset password popup */
+
+</script>
+
+</body>
+</html>

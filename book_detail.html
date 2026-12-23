@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>{{ book.title }} | Booksd</title>
+
+    <style>
+
+        :root {
+            color-scheme: dark;
+            --bg: #141e21;
+            --panel: #1e2b2e;
+            --ink: #f7f0df;
+            --muted: #b9c6c1;
+            --gold: #e6b76e;
+            --green: #a5bca8;
+            --line: #ffffff24;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 15px/1.6 system-ui, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--gold);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        .wrap {
+            width: min(1120px, calc(100% - 36px));
+            margin: auto;
+        }
+
+
+        /* Navigation */
+
+        header {
+            background: #10191b;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .navbar {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            min-height: 76px;
+            flex-wrap: wrap;
+            padding: 12px 0;
+        }
+
+        .brand {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -1.4px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-left: auto;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        nav .active {
+            color: var(--gold);
+        }
+
+        .search {
+            display: flex;
+            gap: 6px;
+        }
+
+        .search input {
+            width: 160px;
+            min-width: 0;
+            background: var(--bg);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 9px;
+            font: inherit;
+        }
+
+
+        /* Buttons */
+
+        button,
+        .btn {
+            display: inline-block;
+            background: var(--gold);
+            border: 1px solid var(--gold);
+            color: var(--bg);
+            border-radius: 7px;
+            padding: 9px 14px;
+            font: 600 13px system-ui;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover,
+        button:hover {
+            background: #f0cc94;
+            color: var(--bg);
+        }
+
+        .secondary {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .secondary:hover {
+            background: #e6b76e12;
+            color: var(--gold);
+        }
+
+
+        /* Main content */
+
+        main {
+            padding: 29px 0 60px;
+        }
+
+        .breadcrumb {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 18px;
+            overflow-wrap: anywhere;
+        }
+
+
+        /* Book introduction */
+
+        .hero {
+            display: grid;
+            grid-template-columns:
+                minmax(160px, 238px) 1fr;
+
+            gap: clamp(23px, 4vw, 45px);
+            align-items: start;
+
+            background:
+                radial-gradient(
+                    ellipse at 0 0,
+                    #34443c,
+                    transparent 63%
+                ),
+                var(--panel);
+
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            padding: clamp(18px, 3vw, 35px);
+        }
+
+
+        /* Book cover */
+
+        .cover {
+            position: relative;
+            aspect-ratio: 2 / 3;
+            border-radius: 6px 12px 12px 6px;
+            overflow: hidden;
+            background: #30443e;
+            border: 1px solid #ffffff30;
+            box-shadow: 0 12px 24px #0005;
+        }
+
+        .cover img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cover-fallback {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            gap: 20px;
+            height: 100%;
+            padding: 15px;
+
+            background: linear-gradient(
+                145deg,
+                #243a33,
+                #60745c
+            );
+
+            border: 1px solid #d4c4a570;
+            overflow-wrap: anywhere;
+        }
+
+        .cover-fallback b {
+            font: 500 clamp(22px, 3vw, 36px)/1.15 Georgia, serif;
+        }
+
+        .cover-fallback small {
+            color: #efe4c9;
+        }
+
+
+        /* Book information */
+
+        .kicker {
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: .12em;
+            margin: 0 0 7px;
+        }
+
+        h1 {
+            font: 500 clamp(32px, 5vw, 58px)/1.08 Georgia, serif;
+            overflow-wrap: anywhere;
+            margin: 0 0 12px;
+        }
+
+        .byline,
+        .meta,
+        .muted {
+            color: var(--muted);
+        }
+
+        .byline {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .meta {
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            color: var(--green);
+            background: #a5bca811;
+            border: 1px solid #a5bca83b;
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-size: 12px;
+        }
+
+        .description {
+            white-space: pre-wrap;
+            margin-top: 20px;
+            overflow-wrap: anywhere;
+        }
+
+
+        /* Statistics */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 26px;
+            border-top: 1px solid var(--line);
+            padding-top: 20px;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--gold);
+            font-size: 22px;
+        }
+
+        .stat small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+
+        /* Section navigation */
+
+        .section-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid var(--line);
+            margin: 28px 0 20px;
+            padding: 0 2px 12px;
+            font-weight: 650;
+            font-size: 14px;
+        }
+
+        .section-nav a {
+            color: var(--muted);
+        }
+
+        .section-nav a:hover {
+            color: var(--gold);
+        }
+
+
+        /* Page layout */
+
+        .layout {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1fr)
+                minmax(250px, 320px);
+
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            min-width: 0;
+            padding: 22px;
+            margin-bottom: 18px;
+            overflow-wrap: anywhere;
+            scroll-margin-top: 20px;
+        }
+
+        h2 {
+            font: 500 26px/1.2 Georgia, serif;
+            margin: 0 0 15px;
+        }
+
+        h3 {
+            font-size: 16px;
+            margin: 0 0 6px;
+        }
+
+
+        /* Authors */
+
+        .author {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .author:last-child,
+        .review:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .author p,
+        .review p {
+            margin: 5px 0;
+            white-space: pre-wrap;
+        }
+
+        .author p {
+            color: var(--muted);
+        }
+
+
+        /* Book editions */
+
+        .edition {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            border-top: 1px solid var(--line);
+            padding: 14px 0;
+        }
+
+        .edition p {
+            color: var(--muted);
+            margin: 4px 0 0;
+            font-size: 13px;
+        }
+
+        .edition .format {
+            color: var(--gold);
+            font-size: 12px;
+        }
+
+
+        /* Rating information */
+
+        .rating-number {
+            font: 500 42px/1 Georgia, serif;
+            color: var(--gold);
+        }
+
+        .rating-caption {
+            margin: 7px 0 20px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .rating-row {
+            display: grid;
+            grid-template-columns: 42px 1fr 35px;
+            gap: 10px;
+            align-items: center;
+            font-size: 12px;
+            margin: 9px 0;
+        }
+
+        .track {
+            height: 9px;
+            border-radius: 4px;
+            background: #ffffff0c;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            border-radius: 4px;
+            background: var(--gold);
+        }
+
+        .count {
+            text-align: right;
+            color: var(--muted);
+        }
+
+
+        /* Reviews */
+
+        .review {
+            border-bottom: 1px solid var(--line);
+            padding: 16px 0;
+        }
+
+        .review-meta {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .review-likes {
+            color: var(--gold);
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+
+        /* Other components */
+
+        summary {
+            cursor: pointer;
+            color: var(--gold);
+        }
+
+        .copy {
+            padding: 12px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .copy strong {
+            display: block;
+        }
+
+        .copy small {
+            color: var(--muted);
+        }
+
+        .actions {
+            display: grid;
+            gap: 9px;
+            margin-top: 16px;
+        }
+
+        .empty {
+            color: var(--muted);
+            margin: 0;
+        }
+
+
+        /* Responsive design */
+
+        @media (max-width: 800px) {
+
+            .navbar nav {
+                margin-left: 0;
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                grid-row: 1;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+
+        }
+
+        @media (max-width: 560px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .cover {
+                width: min(195px, 65%);
+                margin: auto;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sidebar {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .search {
+                width: 100%;
+            }
+
+            .search input {
+                flex: 1;
+            }
+
+            .section-nav {
+                gap: 13px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+
+        }
+
+    </style>
+
+
+    <!-- Phase 2: Authentication stylesheet -->
+
+    <link rel="stylesheet"
+          href="/static/css/account.css">
+
+
+    <!-- catalogue-phase4 -->
+
+    <!-- Phase 4: Catalogue stylesheet -->
+
+    <link rel="stylesheet"
+
+          href="{{ url_for(
+              'static',
+              filename='css/catalogue.css'
+          ) }}">
+
+
+    <!-- Phase 5: Reading activity stylesheet -->
+
+    <link rel="stylesheet"
+
+          href="{{ url_for(
+              'static',
+              filename='css/activity.css'
+          ) }}">
+
+
+<!-- lists-phase7 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/reading_lists.css') }}">
+</head>
+
+
+
+<body>
+
+
+    <!-- Navigation bar -->
+
+    <header>
+
+        <div class="wrap navbar">
+
+
+            <a class="brand"
+               href="{{ url_for('routes.home') }}">
+
+                Booksd.
+
+            </a>
+
+
+            <nav aria-label="Main navigation">
+
+
+                <a class="active"
+                   href="{{ url_for('routes.book') }}">
+
+                    Books
+
+                </a>
+
+
+                <a href="{{ url_for('routes.list') }}">
+
+                    Lists
+
+                </a>
+
+
+                <a href="{{ url_for('routes.members') }}">
+
+                    Members
+
+                </a>
+
+
+                <a href="{{ url_for('routes.journal') }}">
+
+                    Journal
+
+                </a>
+
+
+                <a href="{{ url_for('routes.borrowing') }}">
+
+                    Borrowing
+
+                </a>
+
+
+                <!-- Authentication component -->
+
+                {% include "_account_nav.html" %}
+
+
+            </nav>
+
+
+            <!-- Search bar -->
+
+            <form class="search"
+
+                  action="{{ url_for('routes.find_book') }}"
+
+                  method="GET">
+
+
+                <input type="search"
+
+                       name="q"
+
+                       placeholder="Find a book..."
+
+                       aria-label="Find a book"
+
+                       required>
+
+
+                <button type="submit">
+
+                    Search
+
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+    </header>
+
+
+    <!-- Main content -->
+
+    <main class="wrap">
+
+
+        <!-- Success messages -->
+
+        {% for message in get_flashed_messages() %}
+
+
+            <div class="activity-notice" role="status">
+
+                {{ message }}
+
+            </div>
+
+
+        {% endfor %}
+
+
+        <!-- Breadcrumb -->
+
+        <div class="breadcrumb">
+
+
+            <a href="{{ url_for('routes.book') }}">
+
+                Books
+
+            </a>
+
+
+            / {{ book.title }}
+
+
+        </div>
+
+
+        <!-- Main book information -->
+
+        <section class="hero">
+
+
+            <!-- Book cover -->
+
+            <div class="cover">
+
+
+                <div class="cover-fallback">
+
+
+                    <small>
+
+                        {{ authors
+                           |map(attribute='name')
+                           |join(', ')
+                           or 'Unknown author' }}
+
+                    </small>
+
+
+                    <b>{{ book.title }}</b>
+
+
+                    <small>
+
+                        {{ book.publication_year or '' }}
+
+                    </small>
+
+
+                </div>
+
+
+                {% if book.cover_url %}
+
+
+                    <img src="{{ book.cover_url }}"
+
+                         alt="Cover of {{ book.title }}"
+
+                         onerror="this.hidden=true">
+
+
+                {% endif %}
+
+
+            </div>
+
+
+            <!-- Book details -->
+
+            <div>
+
+
+                <!-- Title -->
+
+                <h1>{{ book.title }}</h1>
+
+
+                <!-- Authors -->
+
+                <p class="byline">
+
+                    By
+
+
+                    {% for author in authors %}
+
+
+                        <a href="{{ url_for(
+                            'routes.author',
+                            author_id=author.id
+                        ) }}">
+
+                            {{ author.name }}
+
+                        </a>
+
+
+                        {% if not loop.last %},
+
+                        {% endif %}
+
+
+                    {% else %}
+
+
+                        Unknown author
+
+
+                    {% endfor %}
+
+
+                </p>
+
+
+                <!-- Publication year and language -->
+
+                <p class="meta">
+
+
+                    {{ book.publication_year
+                       or 'Unknown year' }}
+
+
+                    ·
+
+
+                    {{ book.original_language
+                       or 'Unknown language' }}
+
+
+                </p>
+
+
+                <!-- Genres -->
+
+                <div class="tags">
+
+
+                    {% for genre in genres %}
+
+
+                        <a class="tag"
+
+                           href="{{ url_for(
+                               'routes.book',
+                               genre=genre.id
+                           ) }}">
+
+                            {{ genre.name }}
+
+                        </a>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+
+                <!-- Description -->
+
+                <p class="description">
+
+
+                    {{ book.description
+                       or 'No description available.' }}
+
+
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- Section navigation -->
+
+        <div class="section-nav">
+
+
+            <a href="#authors">
+
+                Authors
+
+            </a>
+
+
+            <a href="#editions">
+
+                Editions
+
+            </a>
+
+
+            <a href="#reviews">
+
+                Reviews
+
+            </a>
+
+
+        </div>
+
+
+        <!-- Two-column layout -->
+
+        <div class="layout">
+
+
+            <!-- Left column -->
+
+            <div>
+
+
+                <!-- About the authors -->
+
+                <section class="panel" id="authors">
+
+
+                    <h2>About the authors</h2>
+
+
+                    {% for author in authors %}
+
+
+                        <div class="author">
+
+
+                            <h3>
+
+
+                                <a href="{{ url_for(
+                                    'routes.author',
+                                    author_id=author.id
+                                ) }}">
+
+                                    {{ author.name }} →
+
+                                </a>
+
+
+                            </h3>
+
+
+                            <p>
+
+                                {{ author.biography
+                                   or 'No biography available.' }}
+
+                            </p>
+
+
+                        </div>
+
+
+                    {% else %}
+
+
+                        <p class="empty">
+
+                            No authors recorded.
+
+                        </p>
+
+
+                    {% endfor %}
+
+
+                </section>
+
+
+                <!-- Book editions -->
+
+                <section class="panel" id="editions">
+
+
+                    <h2>
+
+                        Editions ({{ editions|length }})
+
+                    </h2>
+
+
+                    {% for edition in editions %}
+
+
+                        <div class="edition">
+
+
+                            <div>
+
+
+                                <h3>
+
+                                    {{ edition.publisher
+                                       or 'Publisher not recorded' }}
+
+                                </h3>
+
+
+                                <p>
+
+
+                                    {{ edition.language }}
+
+
+                                    ·
+
+
+                                    {{ edition.publication_year
+                                       or 'Unknown year' }}
+
+
+                                    {% if edition.pages %}
+
+
+                                        · {{ edition.pages }} pages
+
+
+                                    {% endif %}
+
+
+                                </p>
+
+
+                                {% if edition.isbn13 %}
+
+
+                                    <p>
+
+                                        ISBN: {{ edition.isbn13 }}
+
+                                    </p>
+
+
+                                {% endif %}
+
+
+                            </div>
+
+
+                            <span class="format">
+
+                                {{ edition.format|capitalize }}
+
+                            </span>
+
+
+                        </div>
+
+
+                    {% else %}
+
+
+                        <p class="empty">
+
+                            No editions recorded.
+
+                        </p>
+
+
+                    {% endfor %}
+
+
+                </section>
+
+
+                <!-- Phase 5: Written reviews -->
+
+                {% include "_book_reviews.html" %}
+
+
+            </div>
+
+
+            <!-- Right column -->
+
+            <aside class="sidebar">
+
+
+
+                {% include "_reading_activity.html" %}
+
+<section class="panel">
+
+    <h2>Add to a list</h2>
+
+    {% if current_user %}
+
+        {% if owned_lists %}
+
+            <form class="list-form"
+                  method="post"
+                  action="{{ url_for('routes.add_list_book') }}">
+
+                <input type="hidden"
+                       name="_csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <input type="hidden"
+                       name="book_id"
+                       value="{{ book.id }}">
+
+                <label for="list_id">
+                    My reading lists
+                </label>
+
+                <select id="list_id"
+                        name="list_id"
+                        required>
+
+                    <option value="">
+                        Choose a list
+                    </option>
+
+                    {% for item in owned_lists %}
+
+                        <option value="{{ item.id }}">
+
+                            {{ item.title }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button class="list-button"
+                        type="submit">
+
+                    Add book to list
+
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p class="muted">
+
+                You have not created a reading list yet.
+
+            </p>
+
+            <a class="btn"
+               href="{{ url_for(
+                   'routes.list',
+                   _anchor='create-list'
+               ) }}">
+
+                Create a list
+
+            </a>
+
+        {% endif %}
+
+    {% else %}
+
+        <p class="muted">
+
+            <a href="{{ url_for('routes.login') }}">
+
+                Sign in
+
+            </a>
+
+            to add books to a list.
+
+        </p>
+
+    {% endif %}
+
+</section>
+
+
+
+                <!-- Future borrowing functionality -->
+
+                <div class="panel">
+
+
+                    <h2>Borrowing</h2>
+
+
+                    <p class="muted">
+
+                        
+{{ available_copies }} available physical copies.
+
+<a class="btn"
+   href="{{ url_for(
+       'routes.borrowing',
+       book_id=book.id
+   ) }}">
+
+    View copies
+
+</a>
+
+
+                    </p>
+
+
+                </div>
+
+
+            </aside>
+
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+
+</html>

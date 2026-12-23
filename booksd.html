@@ -1,0 +1,894 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Booksd — your reading life, all in one place.">
+<title>Booksd — Your reading life</title>
+
+<style>
+:root {
+  --bg: #141e21;
+  --panel: #1e2b2e;
+  --ink: #f7f0df;
+  --muted: #b9c6c1;
+  --accent: #e6b76e;
+  --accent-dark: #231c13;
+  --line: #ffffff1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(1180px, calc(100% - 64px));
+  margin: auto;
+}
+
+/* Navigation */
+
+header {
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 5;
+}
+
+.navbar {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  white-space: nowrap;
+}
+
+.brand svg {
+  width: 42px;
+  height: 40px;
+}
+
+nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+nav a, nav button {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: .055em;
+  white-space: nowrap;
+}
+
+nav a:hover, nav button:hover {
+  color: var(--ink);
+}
+
+.plain {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+.nav-signup {
+  color: var(--accent);
+}
+
+/* Search bar */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff09;
+  padding: 9px 12px;
+}
+
+.search input {
+  width: 120px;
+  min-width: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  outline: none;
+  font-size: 13px;
+}
+
+.search button {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.menu {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--ink);
+  margin-left: auto;
+}
+
+/* Hero section */
+
+.hero {
+  min-height: 660px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(
+    ellipse at 78% 42%,
+    #38463c 0%,
+    #1d2b2b 38%,
+    var(--bg) 73%
+  );
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 20px;
+  padding: 82px 0 94px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+
+h1 {
+  font: 500 clamp(45px, 5vw, 75px)/1.04 Georgia, "Times New Roman", serif;
+  letter-spacing: -.04em;
+  margin: 24px 0;
+}
+
+h1 em {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 470px;
+  margin: 0 0 32px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 8px;
+  padding: 16px 26px;
+  background: var(--accent);
+  color: var(--accent-dark);
+  font-weight: 750;
+  transition: background .2s, transform .2s;
+}
+
+.cta:hover {
+  background: #f4ce92;
+  transform: translateY(-2px);
+}
+
+.small-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.art {
+  position: relative;
+  min-width: 0;
+}
+
+.art svg {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 20px 25px #080f1070);
+}
+
+.art-caption {
+  position: absolute;
+  right: 3%;
+  bottom: 0;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Features section */
+
+.features {
+  border-top: 1px solid var(--line);
+  padding: 38px 0 48px;
+  background: #10191b;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.feature {
+  display: flex;
+  gap: 16px;
+}
+
+.feature-icon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e6b76e45;
+  color: var(--accent);
+  border-radius: 12px;
+}
+
+.feature h2 {
+  font-size: 16px;
+  margin: 0 0 7px;
+}
+
+.feature p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Dialogs */
+
+dialog {
+  width: min(440px, calc(100% - 32px));
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 30px;
+}
+
+dialog::backdrop {
+  background: #061011c9;
+}
+
+.dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.dialog-heading h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 27px;
+}
+
+.close {
+  color: var(--muted);
+  border: none;
+  background: transparent;
+  font-size: 28px;
+}
+
+dialog p {
+  color: var(--muted);
+}
+
+.auth-form label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 15px 0 6px;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 12px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+}
+
+.auth-form .cta {
+  width: 100%;
+  margin-top: 22px;
+}
+
+.message {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Responsive design */
+
+@media (max-width: 1080px) {
+  .navbar {
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    gap: 14px;
+  }
+
+  .search input {
+    width: 80px;
+  }
+
+  .hero {
+    min-height: 570px;
+  }
+}
+
+@media (max-width: 870px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .navbar {
+    min-height: 70px;
+    padding: 12px 0;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    order: 4;
+    width: 100%;
+    margin: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 12px 0;
+    gap: 20px;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .search input {
+    width: 100px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 35px;
+    padding: 55px 0 35px;
+  }
+
+  .eyebrow {
+    justify-content: center;
+  }
+
+  .subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .art {
+    max-width: 520px;
+    margin: auto;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .brand {
+    font-size: 29px;
+  }
+
+  .brand svg {
+    width: 33px;
+  }
+
+  .search {
+    order: 3;
+    width: 100%;
+  }
+
+  .search input {
+    flex: 1;
+  }
+
+  .hero-grid {
+    padding-top: 43px;
+  }
+
+  h1 {
+    font-size: 44px;
+  }
+
+  .art-caption {
+    position: static;
+    margin-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
+<link rel="stylesheet" href="/static/css/account.css">
+<!-- catalogue-phase4 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/catalogue.css') }}">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header>
+    <div class="container navbar">
+
+        <!-- Booksd Logo -->
+        <a class="brand"
+           href="{{ url_for('routes.home') }}"
+           aria-label="Booksd home">
+
+            <svg viewBox="0 0 44 40"
+                 aria-hidden="true"
+                 fill="none">
+
+                <rect x="3" y="7" width="11" height="29"
+                      rx="2" fill="#e6b76e"/>
+
+                <rect x="17" y="3" width="11" height="33"
+                      rx="2" fill="#a5bca8"/>
+
+                <path d="M31 7l6-2 6 28-7 2z"
+                      fill="#d77f64"/>
+
+                <path d="M6 13h5m9-4h5M6 29h5m9 0h5"
+                      stroke="#233333"
+                      stroke-width="1.5"/>
+
+            </svg>
+
+            Booksd
+
+        </a>
+
+        <!-- Mobile Menu -->
+        <button class="menu"
+                id="menu"
+                type="button"
+                aria-controls="navigation"
+                aria-expanded="false">
+
+            Menu ☰
+
+        </button>
+
+        <!-- Main Navigation -->
+        <nav id="navigation" aria-label="Main navigation">
+
+            <a href="{{ url_for('routes.book') }}">
+                Books
+            </a>
+
+            <a href="{{ url_for('routes.list') }}">
+                Lists
+            </a>
+
+            <a href="{{ url_for('routes.members') }}">
+                Members
+            </a>
+
+            <a href="{{ url_for('routes.journal') }}">
+                Journal
+            </a>
+
+            <a href="{{ url_for('routes.borrowing') }}">
+                Borrowing
+            </a>
+
+          {% include "_account_nav.html" %}
+
+        </nav>
+
+        <!-- Search Bar -->
+        <form class="search"
+              id="search"
+              role="search"
+              action="{{ url_for('routes.find_book') }}"
+              method="get">
+
+            <input id="search-input"
+                   name="q"
+                   type="search"
+                   aria-label="Search books"
+                   placeholder="Search books"
+                   required>
+
+            <button type="submit" aria-label="Search">
+
+                <svg width="19"
+                     height="19"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8">
+
+                    <circle cx="10.5"
+                            cy="10.5"
+                            r="6.5"/>
+
+                    <path d="m16 16 5 5"/>
+
+                </svg>
+
+            </button>
+
+        </form>
+
+    </div>
+</header>
+<!-- Main content -->
+<main>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+
+      <div class="hero-copy">
+
+        <div class="eyebrow">
+          A home for readers
+        </div>
+
+        <h1 id="hero-title">
+          Every book.<br>
+          Every story.<br>
+          <em>Your reading life.</em>
+        </h1>
+
+        <p class="subtitle">
+          Track the books you've read.
+          Save the ones you want to read.
+          Share your favourites with friends
+          and discover your next great story.
+        </p>
+
+        {% if current_user %}
+
+    <a class="cta"
+       href="{{ url_for('routes.book') }}">
+
+        Explore books →
+
+    </a>
+
+{% else %}
+
+    <a class="cta"
+       href="{{ url_for('routes.register') }}">
+
+        Get started — it's free →
+
+    </a>
+
+{% endif %}
+
+        <p class="small-note">
+          Your next chapter starts here.
+        </p>
+
+      </div>
+
+      <!-- Book illustration -->
+      <div class="art">
+
+        <svg viewBox="0 0 620 535" role="img"
+          aria-label="Illustration of an open book">
+
+          <defs>
+
+            <linearGradient id="halo" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#b29a65" stop-opacity=".2"/>
+              <stop offset="1" stop-color="#243333" stop-opacity=".12"/>
+            </linearGradient>
+
+            <linearGradient id="paper" x1="0" x2="0.9" y1="0" y2="1">
+              <stop stop-color="#fff0cc"/>
+              <stop offset="1" stop-color="#bda578"/>
+            </linearGradient>
+
+            <linearGradient id="paper2">
+              <stop stop-color="#ba9b6b"/>
+              <stop offset=".22" stop-color="#e0c89d"/>
+              <stop offset="1" stop-color="#f8e8be"/>
+            </linearGradient>
+
+            <pattern id="lines" width="9" height="6"
+              patternUnits="userSpaceOnUse">
+              <path d="M0 5h9" stroke="#775e3c" stroke-opacity=".25"/>
+            </pattern>
+
+          </defs>
+
+          <path d="M92 427V250C92 113 175 37 310 37S529 113 529 250v177"
+            fill="url(#halo)" stroke="#d6b77b"
+            stroke-opacity=".36" stroke-width="1.3"/>
+
+          <path d="M118 427V250c0-119 71-186 192-186s193 67 193 186v177"
+            fill="none" stroke="#d6b77b" stroke-opacity=".14"/>
+
+          <circle cx="310" cy="181" r="78"
+            fill="#d7b375" opacity=".09"/>
+
+          <path d="M310 85v17m-9 63 9-12 9 12-9 12zm-136 22 7-11 7 11-7 11zm260-7 7-11 7 11-7 11z"
+            fill="#e6b76e" stroke="#e6b76e" stroke-width="1.4"/>
+
+          <ellipse cx="310" cy="462" rx="268" ry="31"
+            fill="#0a1112" opacity=".55"/>
+
+          <!-- Bottom book -->
+
+          <rect x="64" y="396" width="493" height="67" rx="9" fill="#754833"/>
+
+          <rect x="91" y="404" width="466" height="49" rx="3"
+            fill="url(#paper)"/>
+
+          <rect x="91" y="405" width="466" height="48"
+            fill="url(#lines)"/>
+
+          <path d="M64 404q-9 23 0 49" fill="none"
+            stroke="#b67352" stroke-width="3"/>
+
+          <rect x="63" y="396" width="495" height="7" rx="3" fill="#b77954"/>
+          <rect x="63" y="454" width="495" height="7" rx="3" fill="#b77954"/>
+
+          <!-- Middle book -->
+
+          <rect x="89" y="340" width="445" height="58" rx="8" fill="#456a66"/>
+          <rect x="92" y="347" width="417" height="43" rx="2" fill="#cfb889"/>
+          <rect x="92" y="347" width="417" height="43" fill="url(#lines)"/>
+
+          <path d="M516 341h10q9 0 9 8v40q0 9-9 9h-10z" fill="#34524f"/>
+
+          <path d="M97 342h425M97 396h425" stroke="#80a098"
+            stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Open book -->
+
+          <path d="M92 290Q211 261 309 316Q408 261 528 290L553 342Q438 313 310 359Q182 313 67 342Z"
+            fill="#9d604a" stroke="#d38c63"
+            stroke-width="4" stroke-linejoin="round"/>
+
+          <path d="M99 273Q212 246 310 305L310 348Q186 309 78 332Z"
+            fill="#b69c70"/>
+
+          <path d="M521 273Q406 246 310 305L310 348Q434 309 542 332Z"
+            fill="#b69c70"/>
+
+          <path d="M106 183Q224 169 310 243V344Q201 277 87 301Z"
+            fill="url(#paper)" stroke="#d6be8b" stroke-width="2"/>
+
+          <path d="M514 183Q397 169 310 243V344Q419 277 534 301Z"
+            fill="url(#paper2)" stroke="#e2cda0" stroke-width="2"/>
+
+          <path d="M310 243v101" stroke="#9a7e56" stroke-width="2"/>
+
+          <g fill="none" stroke="#877453" stroke-width="2"
+            stroke-linecap="round" opacity=".7">
+
+            <path d="M128 211q87-5 150 44M125 224q87-5 153 44M122 237q87-5 156 44M119 250q87-5 159 44M116 263q73-4 134 31"/>
+
+            <path d="M342 255q66-49 150-44M342 268q66-49 153-44M342 281q66-49 156-44M342 294q66-49 159-44M342 307q57-42 124-43"/>
+
+          </g>
+
+          <path d="M340 221l17-12v78l-8-9-9 19z" fill="#ac5944"/>
+
+          <path d="M80 350h460" stroke="#e6b76e" stroke-opacity=".18"/>
+
+          <g fill="#e6b76e" opacity=".75">
+            <circle cx="76" cy="195" r="2"/>
+            <circle cx="548" cy="232" r="2"/>
+            <circle cx="245" cy="115" r="2"/>
+            <circle cx="377" cy="128" r="2"/>
+          </g>
+
+        </svg>
+
+        <span class="art-caption">
+          Find your next chapter
+        </span>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+
+  
+{% from "_book_card.html" import book_card %}
+
+<section class="container catalogue-section">
+
+    <div class="catalogue-heading">
+
+        <h2>Recently added books</h2>
+
+        <a href="{{ url_for('routes.book') }}">
+
+            Browse all books →
+
+        </a>
+
+    </div>
+
+    <div class="catalogue-grid">
+
+        {% for book in recent_books %}
+
+            {{ book_card(book) }}
+
+        {% else %}
+
+            <p class="catalogue-empty">
+                No books have been added yet.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+<section class="features" aria-label="Booksd features">
+
+    <div class="container feature-grid">
+
+      <div class="feature">
+        <span class="feature-icon" aria-hidden="true">✓</span>
+        <div>
+          <h2>Track your reading</h2>
+          <p>Keep a record of every book you finish.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <span class="feature-icon" aria-hidden="true">＋</span>
+        <div>
+          <h2>Make your lists</h2>
+          <p>Build a personal library and reading wishlist.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <span class="feature-icon" aria-hidden="true">★</span>
+        <div>
+          <h2>Share and discover</h2>
+          <p>Find recommendations from other readers.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+<script>
+
+const menu = document.getElementById("menu");
+
+if (menu) {
+
+    const nav = document.getElementById(
+        menu.getAttribute("aria-controls")
+    );
+
+    if (nav) {
+
+        menu.addEventListener("click", () => {
+
+            menu.setAttribute(
+                "aria-expanded",
+                String(nav.classList.toggle("open"))
+            );
+
+        });
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

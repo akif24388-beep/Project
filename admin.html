@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>{{ sections[section] }} | Booksd Admin</title>
+
+
+    <style>
+
+        :root {
+            color-scheme: dark;
+            --bg: #141e21;
+            --panel: #1e2b2e;
+            --ink: #f7f0df;
+            --muted: #b9c6c1;
+            --gold: #e6b76e;
+            --line: #ffffff21;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px/1.55 system-ui, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--gold);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+
+        /* MAIN LAYOUT */
+
+        .layout {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+
+        /* SIDEBAR */
+
+        aside {
+            background: #10191b;
+            border-right: 1px solid var(--line);
+            padding: 24px 16px;
+        }
+
+        .brand {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .muted,
+        small {
+            color: var(--muted);
+        }
+
+        nav {
+            display: grid;
+            gap: 5px;
+            margin: 24px 0;
+        }
+
+        nav a {
+            padding: 10px 12px;
+            border-radius: 6px;
+            color: var(--muted);
+        }
+
+        nav a.active {
+            background: #e6b76e19;
+            color: var(--gold);
+        }
+
+
+        main {
+            padding: 28px clamp(16px, 3vw, 44px);
+            min-width: 0;
+        }
+
+        h1 {
+            font: 500 38px Georgia, serif;
+            margin: 0 0 6px;
+        }
+
+        h2 {
+            font-size: 21px;
+            margin: 0 0 15px;
+        }
+
+
+
+        .stats {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(145px, 1fr));
+            gap: 14px;
+        }
+
+        .stat,
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 18px;
+            margin: 0 0 20px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 30px;
+            color: var(--gold);
+        }
+
+
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        label {
+            display: grid;
+            gap: 5px;
+            align-content: start;
+            color: var(--muted);
+        }
+
+        .wide {
+            grid-column: 1 / -1;
+        }
+
+        input,
+        textarea,
+        select {
+            background: var(--bg);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 9px;
+            font: inherit;
+            width: 100%;
+            min-width: 0;
+        }
+
+        select[multiple] {
+            min-height: 120px;
+        }
+
+        textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+
+
+        button,
+        .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 6px;
+            background: var(--gold);
+            color: #141e21;
+            font: 650 13px system-ui;
+            cursor: pointer;
+        }
+
+        button:hover,
+        .btn:hover {
+            background: #f3d09a;
+            color: #141e21;
+        }
+
+        .secondary {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--ink);
+        }
+
+        .danger {
+            background: #753e3b;
+            color: #fff1e7;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .actions form {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+            margin: 0;
+        }
+
+
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px 9px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+
+        th {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        td {
+            min-width: 75px;
+            max-width: 330px;
+        }
+
+        td .actions {
+            margin: 0;
+            min-width: 130px;
+        }
+
+
+
+        .notice {
+            background: #a5bca818;
+            border: 1px solid var(--line);
+            padding: 12px;
+            border-radius: 6px;
+            margin: 14px 0;
+        }
+
+
+
+        @media (max-width: 750px) {
+
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            aside {
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="layout">
+
+
+    <!-- SIDEBAR -->
+
+    <aside>
+
+        <a class="brand"
+           href="{{ url_for('routes.admin_panel') }}">
+
+            Booksd
+
+        </a>
+
+
+        <p class="muted">
+
+            Administration · @{{ current_user.username }}
+
+        </p>
+
+
+        <nav aria-label="Admin navigation">
+
+            {% for key, label in sections.items() %}
+
+                <a class="{{ 'active' if key == section else '' }}"
+                   href="{{ url_for('routes.admin_panel', section=key) }}">
+
+                    {{ label }}
+
+                </a>
+
+            {% endfor %}
+
+        </nav>
+
+
+        <a class="secondary btn"
+           href="{{ url_for('routes.home') }}">
+
+            Back to Booksd
+
+        </a>
+
+
+        <form method="post"
+              action="{{ url_for('routes.logout') }}"
+              class="actions">
+
+            <input type="hidden"
+                   name="_csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button class="secondary" type="submit">
+
+                Sign out
+
+            </button>
+
+        </form>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <h1>{{ sections[section] }}</h1>
+
+
+        {% for message in get_flashed_messages() %}
+
+            <div class="notice" role="status">
+
+                {{ message }}
+
+            </div>
+
+        {% endfor %}
+
+
+        <!-- DASHBOARD -->
+
+        {% if section == 'overview' %}
+
+            <p class="muted">
+
+                Live totals from the Booksd database.
+
+            </p>
+
+
+            <div class="stats">
+
+                {% for label, total in stats.items() %}
+
+                    <div class="stat">
+
+                        {{ label }}
+
+                        <strong>{{ total }}</strong>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+        {% else %}
+
+
+        <!-- CREATE AND EDIT FORM -->
+
+        {% if fields %}
+
+        <section class="panel">
+
+            <h2>
+
+                {{ 'Edit record #' ~ edit.id
+                    if edit.get('id')
+                    else 'Add new record' }}
+
+            </h2>
+
+
+            <form method="post"
+                  action="{{ url_for('routes.admin_panel', section=section) }}">
+
+
+                <input type="hidden"
+                       name="_csrf_token"
+                       value="{{ csrf_token() }}">
+
+
+                <input type="hidden"
+                       name="action"
+                       value="save">
+
+
+                <input type="hidden"
+                       name="id"
+                       value="{{ edit.get('id', '') }}">
+
+
+                <div class="form-grid">
+
+
+                    {% for name, kind, maximum, required in fields %}
+
+                        {% set value = edit.get(name) %}
+
+
+                        <label class="{{ 'wide' if kind == 'textarea' else '' }}">
+
+                            {{ name|replace('_', ' ')|title }}
+
+
+                            {% if kind == 'textarea' %}
+
+                                <textarea name="{{ name }}"
+                                          maxlength="{{ maximum }}"
+                                          {% if required %}required{% endif %}>{{ value if value is not none else '' }}</textarea>
+
+
+                            {% elif kind == 'select' %}
+
+
+                                <select name="{{ name }}"
+                                        {% if required %}required{% endif %}>
+
+                                    <option value="">
+                                        Choose...
+                                    </option>
+
+
+                                    {% for key, label in options[name] %}
+
+                                        <option value="{{ key }}"
+                                            {% if value|string == key %}
+                                                selected
+                                            {% endif %}>
+
+                                            {{ label }}
+
+                                        </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+
+                            {% else %}
+
+
+                                <input
+                                    name="{{ name }}"
+
+                                    type="{{ 'text' if kind == 'url' else kind }}"
+
+                                    value="{{ value if value is not none else '' }}"
+
+                                    {% if kind == 'number' %}
+
+                                        min="1"
+                                        max="{{ maximum }}"
+
+                                    {% else %}
+
+                                        maxlength="{{ maximum }}"
+
+                                    {% endif %}
+
+                                    {% if required %}
+
+                                        required
+
+                                    {% endif %}>
+
+
+                            {% endif %}
+
+                        </label>
+
+                    {% endfor %}
+
+
+                    <!-- BOOK AUTHORS AND GENRES -->
+
+                    {% if section == 'books' %}
+
+                        <label>
+
+                            Authors (select multiple)
+
+                            <select name="author_ids" multiple>
+
+                                {% for a in authors %}
+
+                                    <option value="{{ a.id }}"
+                                        {% if a.id in author_ids %}
+                                            selected
+                                        {% endif %}>
+
+                                        {{ a.name }}
+
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </label>
+
+
+                        <label>
+
+                            Genres (select multiple)
+
+                            <select name="genre_ids" multiple>
+
+                                {% for genre in genres %}
+
+                                    <option value="{{ genre.id }}"
+                                        {% if genre.id in genre_ids %}
+                                            selected
+                                        {% endif %}>
+
+                                        {{ genre.name }}
+
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </label>
+
+                    {% endif %}
+
+                </div>
+
+
+                {% if section == 'books' %}
+
+                    <p class="muted">
+
+                        Hold Ctrl to select multiple authors or genres.
+                        Add physical editions in Editions.
+
+                    </p>
+
+                {% endif %}
+
+
+                <div class="actions">
+
+                    <button type="submit">
+
+                        Save record
+
+                    </button>
+
+
+                    {% if edit.get('id') %}
+
+                        <a class="btn secondary"
+                           href="{{ url_for('routes.admin_panel', section=section) }}">
+
+                            Cancel edit
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </form>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- DATABASE RECORDS -->
+
+        <section class="panel">
+
+            <h2>{{ sections[section] }} records</h2>
+
+
+            {% if section in ('copies', 'loans') %}
+
+                <p class="muted">
+
+                    Read-only borrowing records.
+                    Members and owners handle requests and returns.
+
+                </p>
+
+
+            {% elif section == 'lists' %}
+
+                <p class="muted">
+
+                    Only public lists are shown.
+                    Hiding a list makes it private and clears its likes;
+                    its owner can publish it again.
+
+                </p>
+
+            {% endif %}
+
+
+            {% if rows %}
+
+            <div class="table-wrap">
+
+                <table>
+
+
+                    <!-- TABLE HEADERS -->
+
+                    <thead>
+
+                        <tr>
+
+                            {% for key in rows[0].keys() %}
+
+                                <th>
+
+                                    {{ key|replace('_', ' ')|title }}
+
+                                </th>
+
+                            {% endfor %}
+
+
+                            {% if section not in ('copies', 'loans') %}
+
+                                <th>Actions</th>
+
+                            {% endif %}
+
+                        </tr>
+
+                    </thead>
+
+
+                    <!-- TABLE CONTENT -->
+
+                    <tbody>
+
+                        {% for row in rows %}
+
+                        <tr>
+
+
+                            {% for key in row.keys() %}
+
+                                <td>
+
+                                    {% if key in (
+                                        'is_published',
+                                        'is_featured',
+                                        'is_active'
+                                    ) %}
+
+                                        {{ 'Yes' if row[key] else 'No' }}
+
+                                    {% else %}
+
+                                        {{ row[key]
+                                            if row[key] is not none
+                                            else '—' }}
+
+                                    {% endif %}
+
+                                </td>
+
+                            {% endfor %}
+
+
+                            {% if section not in ('copies', 'loans') %}
+
+                            <td>
+
+                                <div class="actions">
+
+
+                                    {% if fields %}
+
+                                        <a class="btn secondary"
+                                           href="{{ url_for('routes.admin_panel', section=section, edit=row.id, page=page) }}">
+
+                                            Edit
+
+                                        </a>
+
+                                    {% endif %}
+
+
+                                    {% if section == 'users' and row.id == current_user.id %}
+
+                                        <small>Your account</small>
+
+
+                                    {% else %}
+
+                                    <form method="post"
+                                          action="{{ url_for('routes.admin_panel', section=section) }}"
+                                          onsubmit="return confirm('Confirm this change?');">
+
+
+                                        <input type="hidden"
+                                               name="_csrf_token"
+                                               value="{{ csrf_token() }}">
+
+
+                                        <!-- DELETE CATALOGUE OR ARTICLE -->
+
+                                        {% if fields %}
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="{{ row.id }}">
+
+                                            <button class="danger"
+                                                    name="action"
+                                                    value="delete">
+
+                                                Delete
+
+                                            </button>
+
+
+                                        <!-- CHANGE USER ROLE -->
+
+                                        {% elif section == 'users' %}
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="{{ row.id }}">
+
+
+                                            <select name="role"
+                                                    aria-label="Member role">
+
+                                                <option value="member"
+                                                    {% if row.role == 'member' %}
+                                                        selected
+                                                    {% endif %}>
+
+                                                    Member
+
+                                                </option>
+
+                                                <option value="admin"
+                                                    {% if row.role == 'admin' %}
+                                                        selected
+                                                    {% endif %}>
+
+                                                    Admin
+
+                                                </option>
+
+                                            </select>
+
+
+                                            <button name="action"
+                                                    value="role">
+
+                                                Save role
+
+                                            </button>
+
+
+                                        <!-- REMOVE REVIEW -->
+
+                                        {% elif section == 'reviews' %}
+
+                                            <input type="hidden"
+                                                   name="user_id"
+                                                   value="{{ row.user_id }}">
+
+                                            <input type="hidden"
+                                                   name="book_id"
+                                                   value="{{ row.book_id }}">
+
+
+                                            <button class="danger"
+                                                    name="action"
+                                                    value="remove">
+
+                                                Remove
+
+                                            </button>
+
+
+                                        <!-- HIDE READING LIST -->
+
+                                        {% elif section == 'lists' %}
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="{{ row.id }}">
+
+
+                                            <button class="danger"
+                                                    name="action"
+                                                    value="hide">
+
+                                                Make private
+
+                                            </button>
+
+
+                                        {% endif %}
+
+                                    </form>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+                            {% endif %}
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+                <p class="muted">
+
+                    No records on this page.
+
+                </p>
+
+            {% endif %}
+
+
+
+            <div class="actions">
+
+
+                {% if page > 1 %}
+
+                    <a class="btn secondary"
+                       href="{{ url_for('routes.admin_panel', section=section, page=page-1) }}">
+
+                        Previous
+
+                    </a>
+
+                {% endif %}
+
+
+                <small>Page {{ page }}</small>
+
+
+                {% if has_next %}
+
+                    <a class="btn secondary"
+                       href="{{ url_for('routes.admin_panel', section=section, page=page+1) }}">
+
+                        Next
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

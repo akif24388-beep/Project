@@ -1,0 +1,53 @@
+
+.member-card .avatar {
+    --avatar-light: #839886;
+    --avatar-dark: #344b40;
+    --avatar-ink: #fff3cc;
+}
+
+.member-name,
+.handle,
+.identity,
+.bio {
+    overflow-wrap: anywhere;
+}
+
+.bio,
+.review p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.profile-follow {
+    font: inherit;
+    cursor: pointer;
+}
+
+.community-error,
+.community-message {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 10px 12px;
+}
+
+.community-error {
+    color: #ffc4b7;
+    background: #a54b3822;
+}
+
+.community-message {
+    color: var(--green);
+    background: #a5bca812;
+}
+
+@media (max-width: 600px) {
+
+    .profile-top form {
+        grid-column: 1 / -1;
+    }
+
+    .profile-top form .btn {
+        width: 100%;
+    }
+
+}

@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>{{ member.name }} | Booksd</title>
+
+    <style>
+
+        :root {
+            color-scheme: dark;
+
+            --bg: #141e21;
+            --panel: #1e2b2e;
+            --ink: #f7f0df;
+            --muted: #b9c6c1;
+            --gold: #e6b76e;
+            --green: #a5bca8;
+            --line: #ffffff21;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px/1.55 system-ui, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--gold);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 4px;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* ==============================
+           HEADER
+        ============================== */
+
+        header {
+            background: #10191b;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            min-height: 76px;
+            padding: 14px 0;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 31px;
+            letter-spacing: -1.5px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+        }
+
+        .logo i {
+            display: block;
+            width: 9px;
+            height: 25px;
+            border-radius: 2px;
+            background: var(--gold);
+        }
+
+        .logo i:nth-child(2) {
+            height: 30px;
+            background: var(--green);
+        }
+
+        .logo i:nth-child(3) {
+            background: #d77f64;
+            transform: rotate(-12deg);
+            margin-left: 3px;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 19px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .main-nav .active {
+            color: var(--gold);
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 39px;
+            border-radius: 7px;
+            padding: 8px 16px;
+
+            background: var(--gold);
+            border: 1px solid var(--gold);
+            color: var(--bg);
+
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            background: #f0cc94;
+            color: var(--bg);
+        }
+
+        /* ==============================
+           PROFILE HEADER
+        ============================== */
+
+        main {
+            padding: 26px 0 55px;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0 0 17px;
+        }
+
+        .profile {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+        }
+
+        .banner {
+            height: 146px;
+
+            background:
+                radial-gradient(
+                    ellipse at 72% 12%,
+                    #c5a87535,
+                    transparent 50%
+                ),
+                linear-gradient(
+                    122deg,
+                    #22342e,
+                    #50634f 52%,
+                    #202e2d
+                );
+        }
+
+        .profile-body {
+            padding: 0 29px 24px;
+        }
+
+        .profile-top {
+            display: grid;
+
+            grid-template-columns:
+                132px minmax(0, 1fr) auto;
+
+            align-items: end;
+            gap: 22px;
+        }
+
+        .avatar {
+            width: 132px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+
+            border: 5px solid var(--panel);
+            margin-top: -50px;
+
+            display: grid;
+            place-items: center;
+
+            background: radial-gradient(
+                circle at 30% 20%,
+                #8ca88f,
+                #364d43 75%
+            );
+
+            color: #fff3cc;
+            font: 500 43px Georgia, serif;
+
+            box-shadow: 0 5px 18px #0004;
+        }
+
+        .identity {
+            padding-top: 14px;
+        }
+
+        h1 {
+            font: 500 clamp(32px, 4vw, 46px)/1.15 Georgia, serif;
+            margin: 0 0 3px;
+        }
+
+        .handle {
+            color: var(--muted);
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .bio {
+            margin: 16px 0 12px;
+            max-width: 650px;
+            font-size: 15px;
+        }
+
+        .profile-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 22px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .profile-meta strong {
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        /* ==============================
+           PROFILE STATISTICS
+        ============================== */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+
+            border-top: 1px solid var(--line);
+            margin-top: 23px;
+            padding-top: 20px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 23px;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* ==============================
+           PROFILE NAVIGATION
+        ============================== */
+
+        .profile-nav {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+
+            margin: 25px 0 20px;
+            padding: 0 2px 13px;
+
+            border-bottom: 1px solid var(--line);
+
+            font-weight: 650;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* ==============================
+           CONTENT LAYOUT
+        ============================== */
+
+        .layout {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1fr)
+                minmax(240px, 285px);
+
+            align-items: start;
+            gap: 20px;
+        }
+
+        .panel {
+            margin: 0 0 18px;
+            padding: 20px;
+
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+
+            min-width: 0;
+            scroll-margin-top: 18px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font: 500 25px/1.2 Georgia, serif;
+            margin: 0;
+        }
+
+        .small-link {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        /* ==============================
+           FAVOURITE BOOKS
+        ============================== */
+
+        .shelf {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            gap: 13px;
+        }
+
+        .book {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .cover {
+            --dark: #243a33;
+            --light: #60745c;
+            --cover-ink: #f7f0df;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+
+            background: linear-gradient(
+                150deg,
+                var(--light),
+                var(--dark) 85%
+            );
+
+            color: var(--cover-ink);
+            aspect-ratio: 2 / 3;
+
+            border: 1px solid #ffffff26;
+            border-radius: 4px 8px 8px 4px;
+
+            box-shadow:
+                inset 5px 0 7px #0004,
+                0 7px 12px #0003;
+
+            text-align: center;
+            padding: 12px 9px;
+            overflow: hidden;
+        }
+
+        .cover small {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+
+        .cover .symbol {
+            font-size: clamp(27px, 4vw, 50px);
+            line-height: 1;
+            opacity: .85;
+        }
+
+        .cover b {
+            font: 500 clamp(15px, 2.3vw, 26px)/1.13 Georgia, serif;
+            overflow-wrap: anywhere;
+        }
+
+        .dune {
+            --dark: #351e16;
+            --light: #c17a37;
+            --cover-ink: #ffe4ad;
+        }
+
+        .nineteen84 {
+            --dark: #231e24;
+            --light: #ad443f;
+            --cover-ink: #ffe2d2;
+        }
+
+        .hobbit {
+            --dark: #182f39;
+            --light: #4d7883;
+            --cover-ink: #d9eddc;
+        }
+
+        .frankenstein {
+            --dark: #22273e;
+            --light: #667196;
+            --cover-ink: #e9e9f7;
+        }
+
+        .book figcaption {
+            margin-top: 9px;
+            font-weight: 650;
+            font-size: 13px;
+        }
+
+        .book figcaption small {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        /* ==============================
+           READING DIARY
+        ============================== */
+
+        .activity-row {
+            display: grid;
+
+            grid-template-columns:
+                43px 1fr auto;
+
+            gap: 13px;
+            align-items: center;
+            padding: 13px 0;
+
+            border-top: 1px solid var(--line);
+        }
+
+        .mini-cover {
+            width: 43px;
+            aspect-ratio: 2 / 3;
+            padding: 3px;
+            justify-content: center;
+            font: 500 10px/1.1 Georgia, serif;
+            overflow-wrap: anywhere;
+        }
+
+        .activity-row h3,
+        .review h3 {
+            font-size: 15px;
+            margin: 0 0 3px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .activity-row small,
+        .review-meta {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        /* ==============================
+           REVIEWS
+        ============================== */
+
+        .review {
+            border-top: 1px solid var(--line);
+            padding: 14px 0 4px;
+        }
+
+        .review p {
+            margin: 9px 0;
+            color: var(--ink);
+        }
+
+        .review-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ==============================
+           READING LISTS
+        ============================== */
+
+        .list-row {
+            border-top: 1px solid var(--line);
+            padding: 13px 0 0;
+            margin-top: 13px;
+        }
+
+        .list-row h3 {
+            font-size: 15px;
+            margin: 0 0 4px;
+        }
+
+        .list-row p {
+            color: var(--muted);
+            margin: 0;
+            font-size: 12px;
+        }
+
+        /* ==============================
+           READING PREFERENCES
+        ============================== */
+
+        .genre-row {
+            padding: 10px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .genre-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .genre-track {
+            background: #ffffff0c;
+            height: 8px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .genre-track span {
+            display: block;
+            height: 100%;
+            background: var(--green);
+            border-radius: 5px;
+        }
+
+        /* ==============================
+           BORROWING STATISTICS
+        ============================== */
+
+        .side-stat {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+
+            border-top: 1px solid var(--line);
+        }
+
+        .side-stat span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .side-stat b {
+            color: var(--gold);
+        }
+
+        .note {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 14px 0 0;
+        }
+
+        footer {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* ==============================
+           RESPONSIVE DESIGN
+        ============================== */
+
+        @media (max-width: 850px) {
+
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .side {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: calc(100% - 28px);
+            }
+
+            .navbar {
+                gap: 12px;
+            }
+
+            .main-nav {
+                gap: 11px 15px;
+            }
+
+            .banner {
+                height: 110px;
+            }
+
+            .profile-body {
+                padding: 0 17px 19px;
+            }
+
+            .profile-top {
+                grid-template-columns:
+                    78px minmax(0, 1fr);
+
+                gap: 11px;
+            }
+
+            .avatar {
+                width: 78px;
+                margin-top: -29px;
+                font-size: 27px;
+                border-width: 3px;
+            }
+
+            .profile-top .btn {
+                grid-column: 1 / -1;
+                margin-top: 8px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 13px;
+            }
+
+            .stat strong {
+                font-size: 19px;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+            .shelf {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .cover b {
+                font-size: 23px;
+            }
+
+            .side {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .profile-nav {
+                gap: 12px 19px;
+            }
+
+            .activity-row {
+                grid-template-columns: 34px 1fr;
+                gap: 10px;
+            }
+
+            .activity-row .stars {
+                grid-column: 2;
+            }
+
+            .mini-cover {
+                width: 34px;
+            }
+        }
+
+    </style>
+
+<link rel="stylesheet" href="/static/css/account.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/catalogue.css') }}">
+<!-- community-phase6 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/community.css') }}">
+<!-- lists-phase7 -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/reading_lists.css') }}">
+</head>
+
+
+<body>
+
+<!-- ==============================
+     HEADER
+================================ -->
+
+<header>
+
+    <div class="container navbar">
+
+        <a class="brand" href="booksd.html">
+
+            <span class="logo" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+            </span>
+
+            Booksd.
+
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+
+            <a href="books.html">Books</a>
+
+            <a href="lists.html">Lists</a>
+
+            <a class="active" href="members.html">
+                Members
+            </a>
+
+            <a href="journal.html">Journal</a>
+
+            <a href="borrowing.html">Borrowing</a>
+
+            <a href="login.html">Sign in</a>
+
+            <a href="register.html">Create account</a>
+
+            {% include "_account_nav.html" %}
+</nav>
+
+    </div>
+
+</header>
+
+
+{% from "_book_card.html" import book_card %}
+
+<main class="container">
+
+    <p class="breadcrumb">
+
+        <a href="{{ url_for('routes.members') }}">
+            Members
+        </a>
+
+        / {{ member.name }}
+
+    </p>
+
+
+    <section class="profile">
+
+        <div class="banner" aria-hidden="true"></div>
+
+        <div class="profile-body">
+
+            <div class="profile-top">
+
+                <div class="avatar">
+                    {{ member.name[0]|upper }}
+                </div>
+
+                <div class="identity">
+
+                    <h1>{{ member.name }}</h1>
+
+                    <p class="handle">
+                        @{{ member.username }}
+                    </p>
+
+                </div>
+
+
+                {% if own_profile %}
+
+                    <a class="btn"
+                       href="{{ url_for('routes.settings') }}">
+
+                        Edit profile
+
+                    </a>
+
+                {% elif current_user %}
+
+                    <form method="post"
+                          action="{{ url_for(
+                              'routes.follow_member',
+                              username=member.username
+                          ) }}">
+
+                        <input type="hidden"
+                               name="_csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <input type="hidden"
+                               name="following"
+                               value="{{ 0 if is_following else 1 }}">
+
+                        <button class="btn profile-follow"
+                                type="submit">
+
+                            {{ 'Unfollow' if is_following else 'Follow' }}
+
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a class="btn"
+                       href="{{ url_for('routes.login') }}">
+
+                        Sign in to follow
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+
+            <p class="bio">
+                {{ member.bio or 'No biography yet.' }}
+            </p>
+
+
+            <div class="profile-meta">
+
+                <span>
+
+                    Favourite genre:
+
+                    <strong>
+                        {{ member.favourite_genre or 'Not set' }}
+                    </strong>
+
+                </span>
+
+                <span>
+                    Member since {{ member.created_at[:10] }}
+                </span>
+
+            </div>
+
+
+            <div class="stats">
+
+                {% for label, count in [
+                    ('Books read', member.read_count),
+                    ('Reviews', member.review_count),
+                    ('Followers', member.follower_count),
+                    ('Following', member.following_count),
+                    ('Favourites', stats.favourite_count)
+                ] %}
+
+                    <div class="stat">
+
+                        <strong>{{ count }}</strong>
+
+                        <span>{{ label }}</span>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <nav class="profile-nav"
+         aria-label="Profile sections">
+
+        <a href="#favourites">Favourites</a>
+
+        <a href="#activity">Reading activity</a>
+
+        <a href="#reviews">Reviews</a> <a href="#reading-lists">Lists</a>
+
+        {% if own_profile %}
+
+            <a href="{{ url_for('routes.settings') }}">
+                Account settings
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+
+    <div class="layout">
+
+        <div>
+
+
+            <!-- Favourite books -->
+
+            <section class="panel" id="favourites">
+
+                <div class="section-head">
+
+                    <h2>Favourite books</h2>
+
+                    <a class="small-link"
+                       href="{{ url_for('routes.book') }}">
+
+                        Browse books
+
+                    </a>
+
+                </div>
+
+                <div class="catalogue-grid">
+
+                    {% for book in favourites %}
+
+                        {{ book_card(book) }}
+
+                    {% else %}
+
+                        <p class="catalogue-empty">
+
+                            No favourite books yet.
+
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+                {% if stats.favourite_count > 8 %}
+
+                    <p class="muted">
+
+                        Showing the 8 most recent favourites.
+
+                    </p>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- Reading activity -->
+
+            <section class="panel" id="activity">
+
+                <div class="section-head">
+
+                    <h2>Recent reading activity</h2>
+
+                </div>
+
+                {% for item in recent %}
+
+                    <div class="activity-row">
+
+                        <div class="cover mini-cover"
+                             aria-hidden="true">
+
+                            {{ item.title }}
+
+                        </div>
+
+                        <div>
+
+                            <h3>
+
+                                <a href="{{ url_for(
+                                    'routes.book_detail',
+                                    slug=item.slug
+                                ) }}">
+
+                                    {{ item.title }}
+
+                                </a>
+
+                            </h3>
+
+                            <small>
+
+                                {{ statuses.get(
+                                    item.status,
+                                    'Status not set'
+                                ) }}
+
+                                · Updated {{ item.updated_at[:10] }}
+
+                            </small>
+
+                            {% if item.is_favourite %}
+
+                                <small> · Favourite</small>
+
+                            {% endif %}
+
+                        </div>
+
+                        {% if item.rating %}
+
+                            <span class="stars">
+
+                                {{ item.rating }}/5 ★
+
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                {% else %}
+
+                    <p class="muted">
+
+                        No reading activity yet.
+
+                    </p>
+
+                {% endfor %}
+
+            </section>
+
+
+            <!-- Member reviews -->
+
+            <section class="panel" id="reviews">
+
+                <div class="section-head">
+
+                    <h2>Recent reviews</h2>
+
+                </div>
+
+                {% for review in reviews %}
+
+                    <article class="review">
+
+                        <h3>
+
+                            <a href="{{ url_for(
+                                'routes.book_detail',
+                                slug=review.slug,
+                                _anchor='reviews'
+                            ) }}">
+
+                                {{ review.title }}
+
+                            </a>
+
+                        </h3>
+
+                        <div class="review-meta">
+
+                            {% if review.rating %}
+
+                                <span class="stars">
+
+                                    {{ review.rating }}/5 ★
+
+                                </span>
+
+                            {% endif %}
+
+                            <span>
+
+                                Updated {{ review.updated_at[:10] }}
+
+                            </span>
+
+                        </div>
+
+                        <p>{{ review.body }}</p>
+
+                    </article>
+
+                {% else %}
+
+                    <p class="muted">No reviews yet.</p>
+
+                {% endfor %}
+
+            </section>
+<section class="panel" id="reading-lists">
+
+    <div class="section-head">
+
+        <h2>
+
+            {{ 'My reading lists' if own_profile
+               else 'Public reading lists' }}
+
+        </h2>
+
+        <a class="small-link"
+           href="{{ url_for(
+               'routes.list',
+               show='mine' if own_profile else 'all'
+           ) }}">
+
+            Browse lists
+
+        </a>
+
+    </div>
+
+
+    {% for item in member_lists %}
+
+        <div class="list-row">
+
+            <h3>
+
+                <a href="{{ url_for(
+                    'routes.list_detail',
+                    list_id=item.id
+                ) }}">
+
+                    {{ item.title }}
+
+                </a>
+
+            </h3>
+
+            <p>
+
+                {{ item.book_count }} books
+
+                · {{ 'Public' if item.is_public else 'Private' }}
+
+                · {{ item.like_count }} likes
+
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <p class="muted">
+            No reading lists yet.
+        </p>
+
+    {% endfor %}
+
+</section>
+
+
+        </div>
+
+
+        <!-- Reading statistics sidebar -->
+
+        <aside class="side">
+
+            <section class="panel">
+
+                <div class="section-head">
+
+                    <h2>Reading summary</h2>
+
+                </div>
+
+                <div class="side-stat">
+
+                    <span>Want to read</span>
+
+                    <b>{{ stats.want_count }}</b>
+
+                </div>
+
+                <div class="side-stat">
+
+                    <span>Currently reading</span>
+
+                    <b>{{ stats.reading_count }}</b>
+
+                </div>
+
+                <div class="side-stat">
+
+                    <span>Books read</span>
+
+                    <b>{{ member.read_count }}</b>
+
+                </div>
+
+                <div class="side-stat">
+
+                    <span>Books rated</span>
+
+                    <b>{{ stats.rating_count }}</b>
+
+                </div>
+
+                <div class="side-stat">
+
+                    <span>Average rating given</span>
+
+                    <b>
+
+                        {{ '%.1f'|format(stats.average_rating)
+                           if stats.rating_count else '—' }}
+
+                    </b>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+</body>
+</html>
